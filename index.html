@@ -759,7 +759,13 @@ body.on-title #topnav{opacity:0; pointer-events:none;}
 .toc{padding:0 !important;}
 .toc .map{position:absolute; inset:0;}
 .toc .panel{position:absolute; top:clamp(56px,8vh,80px); bottom:clamp(14px,3vh,28px); left:clamp(12px,2vw,28px); width:min(390px,38vw); display:flex; flex-direction:column; z-index:500; overflow:hidden;}
-.toc .panel header{padding:16px 18px 10px;}
+.toc .panel header{padding:16px 46px 10px 18px;}
+.toc .panel{transition:transform .4s cubic-bezier(.2,.7,.2,1), opacity .3s;}
+.toc.collapsed .panel{transform:translateX(calc(-100% - 40px)); opacity:0; pointer-events:none;}
+.toc .pclose{position:absolute; top:12px; right:12px; z-index:2; width:32px; height:32px; border-radius:50%; border:1px solid var(--line2); background:rgba(10,15,20,.6); color:var(--text); font-size:20px; line-height:1; cursor:pointer; padding:0 0 2px;}
+.toc .pclose:hover{border-color:var(--turq); color:var(--turq);}
+.toc .ptab{position:absolute; z-index:501; top:clamp(56px,8vh,80px); left:clamp(12px,2vw,28px); font:inherit; font-size:14px; font-weight:600; color:#05231f; background:var(--turq); border:none; border-radius:999px; padding:8px 16px; display:inline-flex; gap:8px; align-items:center; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.45); opacity:0; pointer-events:none; transform:translateX(-12px); transition:opacity .3s, transform .3s;}
+.toc.collapsed .ptab{opacity:1; pointer-events:auto; transform:none;}
 .toc .panel header h2{font-size:clamp(1.4rem,2.2vw,2rem);}
 .toc .chips{display:flex; gap:6px; flex-wrap:wrap; padding:0 18px 10px;}
 .toc .chip{font:inherit; font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--muted); cursor:pointer;}
@@ -1009,7 +1015,7 @@ body.has-fullmap #navctl{display:none;}
 .mapbox.fullmap{position:fixed !important; inset:12px; z-index:9999; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.7);}
 body.has-fullmap .reveal .controls, body.has-fullmap #topnav{display:none !important;}
 #tocmap .navpad{margin-top:64px;}
-@media (min-width: 901px){ #tocmap .leaflet-top.leaflet-left{left:auto; right:0;} #tocmap .leaflet-top.leaflet-left .leaflet-control{float:right; margin-right:12px;} }
+#tocmap .leaflet-top.leaflet-left{left:auto; right:0;} #tocmap .leaflet-top.leaflet-left .leaflet-control{float:right; margin-right:12px;}
 @media (max-width: 900px){ .navhint{white-space:normal; width:80%; text-align:center;} .navpad{grid-template-columns:repeat(3,26px); grid-auto-rows:26px;} }
 
 /* Leaflet theming */
@@ -1078,7 +1084,10 @@ body.has-fullmap .reveal .controls, body.has-fullmap #topnav{display:none !impor
   .lf{grid-template-columns:1fr;}
   .gal figure.wide{grid-column:span 2; grid-row:span 1;}
   .gal figcaption{opacity:1;}
-  .toc .panel{width:auto; right:12px; top:auto; height:46vh;}
+  .toc .panel{top:60px; bottom:12px; left:8px; width:min(340px,86vw);}
+  .toc .ptab{top:60px; left:12px;}
+  #tocmap .navpad{margin-top:60px;}
+  .toc:not(.collapsed) #tocmap .navpad{display:none;}
   .heropanel{padding:14px 16px;}
   .hero .blurb{display:none;}
   .credit{display:none;}
@@ -2410,7 +2419,9 @@ S.push(`
 S.push(`
 <section id="map" class="toc" data-state="toc">
   <div class="map" id="tocmap" data-prevent-swipe></div>
+  <button class="ptab" id="tocOpen" data-prevent-swipe title="Show the trip list"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Trips</button>
   <div class="panel glass" data-prevent-swipe>
+    <button class="pclose" id="tocClose" title="Hide the list to see the map">‹</button>
     <header>
       <div class="kicker">The trips</div>
       <h2>Where to?</h2>
@@ -2850,7 +2861,12 @@ function buildToc(){
     mk.on("click", () => goTrip(t.id));
     tocMarkers[t.id] = mk;
   });
-  const fitToc = () => m.fitBounds(L.latLngBounds(TRIPS.filter(t=>t.region!=="stretch").map(t=>t.center).concat([HOME.ll])).pad(0.08), {paddingTopLeft:[window.innerWidth>900?Math.min(420,window.innerWidth*.4):0, 40]});
+  const tocSec = document.getElementById("map");
+  const panelPad = () => tocSec.classList.contains("collapsed") ? 0 : (window.innerWidth > 900 ? Math.min(420, window.innerWidth * .4) : 0);
+  if (window.innerWidth <= 900) tocSec.classList.add("collapsed");
+  $("#tocClose").addEventListener("click", () => tocSec.classList.add("collapsed"));
+  $("#tocOpen").addEventListener("click", () => tocSec.classList.remove("collapsed"));
+  const fitToc = () => m.fitBounds(L.latLngBounds(TRIPS.filter(t=>t.region!=="stretch").map(t=>t.center).concat([HOME.ll])).pad(0.08), {paddingTopLeft:[panelPad(), window.innerWidth > 900 ? 40 : 56]});
   fitTocFn = fitToc;
   addNav(m, document.getElementById("tocmap"), fitToc, {noFull:true});
 
@@ -2873,7 +2889,7 @@ function buildToc(){
     list.querySelectorAll(".item").forEach(it => it.style.display = (k === "all" || it.dataset.kind === k) ? "" : "none");
     const vis = TRIPS.filter(t => k === "all" || t.kind === k);
     TRIPS.forEach(t => { const on = vis.includes(t); tocMarkers[t.id].setOpacity(on ? 1 : .15); });
-    m.flyToBounds(L.latLngBounds(vis.map(t=>t.center).concat([HOME.ll])).pad(0.1), {duration:.8, paddingTopLeft:[window.innerWidth>900?Math.min(420,window.innerWidth*.4):0, 40]});
+    m.flyToBounds(L.latLngBounds(vis.map(t=>t.center).concat([HOME.ll])).pad(0.1), {duration:.8, paddingTopLeft:[panelPad(), 40]});
   });
 }
 
