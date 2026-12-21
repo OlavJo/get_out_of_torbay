@@ -952,6 +952,30 @@ body.on-title #topnav{opacity:0; pointer-events:none;}
 .lfc.hitcard{border-color:var(--mustard-hi) !important; box-shadow:0 0 0 2px rgba(233,194,90,.35);}
 .gal figure.hitfig{outline:2px solid var(--mustard-hi); outline-offset:2px;} .gal figure.hitfig figcaption{opacity:1;}
 
+/* search in the top bar */
+.tsearch{width:auto; max-width:none;}
+.tsearch .box{padding:5px 12px; gap:7px; border-radius:999px; background:rgba(11,16,22,.6); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); cursor:pointer; font-size:13px; color:var(--text);}
+.tsearch .box:hover{border-color:var(--turq); color:var(--turq);}
+.tsearch .box .ico{width:15px; height:15px; color:inherit;}
+.tsearch input{width:0; padding:0; font-size:14px; transition:width .25s;}
+.tsearch .clr{display:none;}
+.tsearch.expanded .box{cursor:text; border-color:var(--turq); background:rgba(11,16,22,.92); color:var(--text);}
+.tsearch.expanded .lbl{display:none;}
+.tsearch.expanded input{width:min(320px,38vw);}
+.tsearch.expanded.has .clr{display:inline;}
+.tsearch .res{left:0; right:auto; width:min(560px,92vw);}
+#topnav .tsearch .hit{display:block; width:100%; border:none; border-radius:8px; background:none; padding:6px 10px 7px 36px; backdrop-filter:none; -webkit-backdrop-filter:none; text-align:left; color:var(--text);}
+#topnav .tsearch .hit:hover,#topnav .tsearch .hit.sel{background:rgba(45,212,191,.1); color:var(--text);}
+#topnav .tsearch .clr{border:none; background:none; padding:0 2px; backdrop-filter:none; -webkit-backdrop-filter:none;}
+#topnav .tsearch .clr:hover{color:var(--turq);}
+.tsearch:not(.expanded) input{display:none;}
+body.searching #topnav .where{visibility:hidden;}
+@media (max-width:700px){
+  .tsearch.expanded{position:fixed; left:10px; right:10px; top:10px; z-index:60;}
+  .tsearch.expanded input{width:100%;}
+  .tsearch .res{width:auto; right:0;}
+}
+
 /* tab bar: jump between a trip's slides */
 .tabs{display:flex; gap:6px; flex-wrap:wrap; flex:none;}
 .tabs button{font:inherit; font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.04); border:1px solid var(--line2); border-radius:999px; padding:5px 12px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; transition:color .2s, border-color .2s, background .2s;}
@@ -1132,6 +1156,7 @@ body.has-fullmap .reveal .controls, body.has-fullmap #topnav{display:none !impor
 <div id="topnav">
   <button id="btn-map" title="Back to the overview map (M)"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg> Map</button>
   <button id="btn-plan" title="Show the slide plan"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><path d="M10 5.5h4M6.5 8v8"/></svg> Plan</button>
+  <div class="search tsearch" data-search></div>
   <span class="where" id="where"></span>
 </div>
 
@@ -2465,7 +2490,7 @@ S.push(`
       <div class="stat"><div class="n">${totalFalls}</div><div class="l">waterfalls</div></div>
       <div class="stat"><div class="n">${TRIPS.filter(t=>t.kind==="day").length}</div><div class="l">day trips</div></div>
     </div>
-    <div class="keys"><span><kbd>↓</kbd> start the tour</span><span><kbd>→</kbd> slide plan</span><span><kbd>M</kbd> map</span><span><kbd>Esc</kbd> overview</span><span>or swipe</span></div>
+    <div class="keys"><span><kbd>↓</kbd> start the tour</span><span><kbd>→</kbd> slide plan</span><span><kbd>M</kbd> map</span><span><kbd>/</kbd> search</span><span><kbd>Esc</kbd> overview</span><span>or swipe</span></div>
   </div>
 </section>`);
 
@@ -2535,7 +2560,6 @@ S.push(`
   <div class="inner">
     <div class="dhead"><div><div class="kicker">Every trip at a glance</div><h2 style="font-size:clamp(1.6rem,3vw,2.6rem)">All ${TRIPS.length} trips</h2></div>
       <div class="row">${REGION_ORDER.map(r=>`<button class="pill regionlink" data-region="${r}" style="color:${REGIONS[r].color}"><span class="dot"></span>${esc(REGIONS[r].label)}</button>`).join("")}</div></div>
-    <div class="search" data-search></div>
     <div class="minis" data-prevent-swipe>${TRIPS.map(x => `<div class="mini" data-goto="${x.id}" style="--c:${x.col}"><img data-src="${commons(x.hero,480)}" alt="" onerror="this.style.display='none'"><div class="n" style="background:${x.col}">${x.n}</div><div class="c"><b>${esc(x.title)}</b><span>${KIND[x.kind]} · ${fmtDur(x.firstSec)}</span></div></div>`).join("")}</div>
     <div class="fine">Click a trip to open it · <kbd style="font-family:var(--mono)">↑</kbd> back to the map · <kbd style="font-family:var(--mono)">→</kbd> the trips by section</div>
   </div>
@@ -2553,7 +2577,6 @@ TRIPS.forEach(t => {
     <div class="kicker" style="color:${R.color}">${esc(R.sub)}</div>
     <h2>${esc(R.label)}</h2>
     <div class="muted">${inR.length} trip${inR.length>1?"s":""} · first stops ${fmtDur(Math.min(...inR.map(x=>x.firstSec||0)))} to ${fmtDur(Math.max(...inR.map(x=>x.firstSec||0)))} from Torbay</div>
-    <div class="search" data-search></div>
     <div class="cards">
       ${inR.map(x => `<div class="rcard" data-goto="${x.id}"><img data-src="${commons(x.hero,640)}" alt="" onerror="this.style.display='none'"><div class="n" style="background:${x.col}">${x.n}</div><div class="c"><b>${esc(x.title)}</b><span>${KIND[x.kind]} · ${fmtDur(x.firstSec)}</span></div></div>`).join("")}
     </div>
@@ -3090,7 +3113,7 @@ function applyPending(cur){
   }, 350);
 }
 function mountSearch(el){
-  el.setAttribute("data-prevent-swipe", ""); el.innerHTML = `<div class="box">${icon("search")}<input type="text" enterkeyhint="search" placeholder="Search all trips: places, walks, history…" aria-label="Search all trips" autocomplete="off" spellcheck="false"><button class="clr" title="Clear">✕</button></div><div class="res" role="listbox"></div>`;
+  el.setAttribute("data-prevent-swipe", ""); el.innerHTML = `<div class="box" title="Search all trips (/)">${icon("search")}<span class="lbl">Search</span><input type="text" enterkeyhint="search" placeholder="Search all trips: places, walks, history…" aria-label="Search all trips" autocomplete="off" spellcheck="false"><button class="clr" title="Clear">✕</button></div><div class="res" role="listbox"></div>`;
   const inp = $("input", el), res = $(".res", el);
   let hits = [], sel = -1, terms = [];
   const render = () => {
@@ -3107,7 +3130,16 @@ function mountSearch(el){
     });
     res.innerHTML = html; el.classList.add("open");
   };
-  const choose = k => { const e = hits[k]; if (!e) return; el.classList.remove("open"); inp.blur(); openHit(e, terms); };
+  const expand = () => { el.classList.add("expanded"); document.body.classList.add("searching"); inp.focus(); if (inp.value) render(); };
+  const collapse = () => { el.classList.remove("expanded", "open"); document.body.classList.remove("searching"); };
+  $(".box", el).addEventListener("click", e => { if (!el.classList.contains("expanded")) expand(); });
+  inp.addEventListener("blur", () => setTimeout(() => { if (!inp.value && !el.contains(document.activeElement)) collapse(); }, 150));
+  window.addEventListener("keydown", e => {
+    if (e.key !== "/" || openOv || /input|textarea/i.test(document.activeElement.tagName)) return;
+    if (document.body.classList.contains("on-title")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); expand();
+  }, true);
+  const choose = k => { const e = hits[k]; if (!e) return; inp.value = ""; el.classList.remove("has"); collapse(); inp.blur(); openHit(e, terms); };
   inp.addEventListener("input", render);
   inp.addEventListener("focus", () => { if (inp.value) render(); });
   inp.addEventListener("keydown", e => {
@@ -3115,11 +3147,11 @@ function mountSearch(el){
     const items = [...res.querySelectorAll(".hit")];
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return; sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((x, i) => x.classList.toggle("sel", i === sel)); items[sel].scrollIntoView({block:"nearest"}); }
     else if (e.key === "Enter") { e.preventDefault(); choose(sel >= 0 ? +items[sel].dataset.k : 0); }
-    else if (e.key === "Escape") { if (inp.value) { inp.value = ""; render(); } else inp.blur(); e.preventDefault(); }
+    else if (e.key === "Escape") { if (inp.value) { inp.value = ""; render(); } else { inp.blur(); collapse(); } e.preventDefault(); }
   });
   $(".clr", el).addEventListener("click", () => { inp.value = ""; render(); inp.focus(); });
   res.addEventListener("click", e => { const b = e.target.closest(".hit"); if (b) choose(+b.dataset.k); });
-  document.addEventListener("click", e => { if (!el.contains(e.target)) el.classList.remove("open"); });
+  document.addEventListener("click", e => { if (!el.contains(e.target)) { el.classList.remove("open"); if (!inp.value) collapse(); } });
 }
 
 /* ---------- overlays ---------- */
