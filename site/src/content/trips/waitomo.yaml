@@ -1,0 +1,97 @@
+# Waitomo & the Marokopa road
+# Edit freely: the build checks every field against src/content.config.ts
+order: 19
+region: south
+kind: overnight
+title: Waitomo & the Marokopa road
+tagline: Glowworm caves, a limestone bridge and a beach through a hand-dug tunnel.
+blurb: "Base yourself at Waitomo: the free Ruakuri bush walk (magical at night), a small-group Spellbound glowworm tour, then the scenic road west past the Mangapohue Natural Bridge, Piripiri Caves and Marokopa Falls. Adventurous drivers can continue to Waikawau, where a cattle tunnel cut by hand leads to a black-sand beach."
+hero: Marokopa_Falls.jpg
+gallery:
+  - Two_rock_arches_at_Mangapohue_Natural_Bridge.jpg
+  - Lit_up_stalactites_and_stalagmites_in_Ruakuri_Cave.jpg
+  - Waitomo_Cave_Entrance_n.jpg
+  - Marokopa_Falls_and_tree_fern_stump.jpg
+  - Marokopa_falls_2026-05-12_01.jpg
+  - Bottom_rock_arch_of_Mangapohue_Natural_Bridge_over_Mangapohue_Stream.jpg
+  - Inside_Mangapohue_Natural_Bridge_rock_arch.jpg
+  - Flowstone_in_Ruakuri_Cave.jpg
+  - Fossilized_seashell_in_Ruakuri_Cave.jpg
+  - Glowworm_Grotto,_Waitomo_Glowworm_Cave.jpg
+  - Piripiri_cave_entrance.jpg
+legs:
+  - [10345, 216823]
+  - [104, 1699]
+  - [1651, 27029]
+  - [350, 3802]
+  - [106, 1180]
+  - [4772, 44398]
+best: Overnight in Waitomo so you can do the Ruakuri walk after dark.
+stops:
+  - name: Spellbound glowworm tour
+    img: Glowworm_Grotto,_Waitomo_Glowworm_Cave.jpg
+    ll: [-38.2607, 175.1033]
+    type: cave
+    walk: 3 hr tour · book
+    note: Small-group glowworm cave and the 'Cave of the Spirits'.
+  - name: Ruakuri Bush Walk
+    img: Lit_up_stalactites_and_stalagmites_in_Ruakuri_Cave.jpg
+    approx: true
+    ll: [-38.268, 175.087]
+    type: walk
+    walk: 30–45 min loop · free
+    note: Limestone tunnels and arches; glowworms after dark.
+  - name: Mangapohue Natural Bridge
+    img: Two_rock_arches_at_Mangapohue_Natural_Bridge.jpg
+    ll: [-38.2603, 174.9006]
+    type: walk
+    walk: 20 min
+    note: A 17 m high limestone arch and fossil oysters.
+  - name: Piripiri Caves
+    img: Piripiri_cave_entrance.jpg
+    ll: [-38.2558, 174.8622]
+    type: cave
+    walk: 30 min · steps
+    note: Stairs down into a cave with giant fossil oysters.
+  - name: Marokopa Falls
+    img: Marokopa_Falls.jpg
+    ll: [-38.2616, 174.852]
+    type: falls
+    walk: 15 min
+    note: A 35 m wide curtain fall.
+  - name: Waikawau tunnel beach
+    ll: [-38.472, 174.681]
+    type: beach
+    walk: 45 min return
+    note: An 80 m tunnel cut by hand in the early 1900s. Remote, winding road.
+lookFor:
+  - k: Nature
+    t: Arachnocampa luminosa
+    img: Glowworm_Grotto,_Waitomo_Glowworm_Cave.jpg
+    d: Waitomo's glowworms are fungus gnat larvae, endemic to New Zealand. They glow to lure insects into sticky fishing lines.
+    more: The glowworm is the larval stage of a small fly. It spends months as a glowing larva, then pupates and emerges as an adult fly that lives only a few days, without even a mouth to eat. The adults mate and lay eggs, and the cycle starts again on the cave ceiling.
+  - k: Geology
+    t: An ancient seafloor
+    img: Fossilized_seashell_in_Ruakuri_Cave.jpg
+    d: The limestone here formed about 30 million years ago from shells on the seabed when much of New Zealand was underwater. That's why you find fossil oysters.
+    more: As the land rose, streams sank into cracks in the limestone and dissolved it, creating caves, arches and natural bridges. The Mangapohue arch is the remnant of a cave whose roof has mostly collapsed.
+  - k: Culture
+    t: Ruakuri
+    img: Flowstone_in_Ruakuri_Cave.jpg
+    d: "The name means 'den of dogs': wild dogs lived in the cave entrance when it was found by Māori hunters centuries ago."
+    more: Local Māori knew the Waitomo caves long before European tourism began. Ruakuri was also used as a burial place, so parts of the cave are tapu. Tour operators work with local iwi and landowners.
+  - k: Tip
+    t: Night walk
+    img: Waitomo_Cave_Entrance_n.jpg
+    d: Do Ruakuri after dark with a dim red light. Switch it off and wait for the glow.
+    more: "Ruakuri Bush Walk is free and open at night. Go after dark with a dim red light, walk slowly through the limestone tunnels, then switch off and look at the banks: the glowworms appear as your eyes adjust."
+heads:
+  - The road beyond Marokopa to Waikawau is narrow, winding and partly gravel. Allow plenty of time.
+tips:
+  - Book Spellbound or other cave tours ahead in holidays.
+  - Fuel up at Te Kūiti or Ōtorohanga.
+links:
+  - label: Spellbound glowworm tours
+    url: https://www.google.com/search?q=Spellbound+glowworm+cave+tour+Waitomo
+  - label: "DOC: Waitomo area"
+    url: https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/waitomo-area/

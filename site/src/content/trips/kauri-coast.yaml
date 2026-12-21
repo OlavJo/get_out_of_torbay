@@ -1,0 +1,80 @@
+# Kai Iwi Lakes & the Kauri Coast
+# Edit freely: the build checks every field against src/content.config.ts
+order: 13
+region: north
+kind: overnight
+title: Kai Iwi Lakes & the Kauri Coast
+tagline: Turquoise dune lakes and the Lord of the Forest.
+blurb: Learn the kauri story at the Matakohe museum, pass through river town Dargaville, then swim in the startlingly clear Kai Iwi Lakes. Overnight nearby and walk in to Tāne Mahuta in Waipoua Forest, the largest known living kauri.
+hero: 00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg
+gallery:
+  - Kai-Iwi.JPG
+  - View_of_Dargaville_from_Mount_Weasley_(2024)..jpg
+  - "'Lord_of_the_Forest'_Tane_Mahuta.jpg"
+  - Tane_Mahuta,_2016-01-22.jpg
+  - The_jungle_inside_Waipoua_Forest.jpg
+  - Flickr_-_brewbooks_-_Waipoua_Forest_(07).jpg
+  - Matakohe,_entrance_of_the_Kauri_Museum.jpg
+  - Kauri_museum_kauri_resin_display_1.JPG
+  - Wairoa_River,_Dargaville_07.JPG
+  - Victoria_Street,_Dargaville.JPG
+legs:
+  - [6049, 117013]
+  - [2180, 44254]
+  - [2466, 39676]
+  - [2331, 49883]
+best: Summer for swimming. Camp at the lakes or stay in Dargaville.
+stops:
+  - name: Kauri Museum, Matakohe
+    img: Matakohe,_entrance_of_the_Kauri_Museum.jpg
+    ll: [-36.129, 174.185]
+    type: culture
+    walk: 1–2 hr
+    note: Huge slabs, gum and the logging history.
+  - name: Dargaville
+    img: View_of_Dargaville_from_Mount_Weasley_(2024)..jpg
+    ll: [-35.9333, 173.8833]
+    type: town
+    walk: ""
+    note: Kūmara capital on the Northern Wairoa River.
+  - name: Kai Iwi Lakes
+    img: Kai-Iwi.JPG
+    approx: true
+    ll: [-35.808, 173.648]
+    type: beach
+    walk: Swim · lakeside walks
+    note: Three dune lakes with white sand and blue water.
+  - name: Tāne Mahuta
+    img: 00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg
+    ll: [-35.6011, 173.5272]
+    type: walk
+    walk: 5 min boardwalk
+    note: About 51 m tall with a girth near 14 m.
+lookFor:
+  - k: Nature
+    t: Lord of the Forest
+    img: "'Lord_of_the_Forest'_Tane_Mahuta.jpg"
+    d: Tāne Mahuta is estimated at somewhere between 1,250 and 2,500 years old. In Māori tradition, Tāne separated earth and sky.
+    more: Tāne Mahuta's trunk alone is estimated at over 240 cubic metres of wood. Nearby, the Te Matua Ngahere walk leads to the 'Father of the Forest', a shorter but even wider kauri, and to the Four Sisters, a rare cluster of trunks growing together.
+  - k: Geology
+    t: Lakes in sand
+    img: Kai-Iwi.JPG
+    d: The Kai Iwi Lakes are perched dune lakes, fed only by rain. The pale sand is almost pure silica.
+    more: Taharoa, Kai Iwi and Waikere lakes sit in hollows of old consolidated sand dunes. With no streams flowing in, the water is clear and low in nutrients. The shallow edges over white sand give the famous turquoise colour.
+  - k: Culture
+    t: Te Roroa
+    img: The_jungle_inside_Waipoua_Forest.jpg
+    d: Waipoua is in the care of Te Roroa; guided night walks to the forest give a powerful introduction.
+    more: Te Roroa are the iwi of the Waipoua and Kaihu area. Guided night walks led by local Māori guides tell stories of the forest and its tūpuna (ancestors). They're a good way to experience Tāne Mahuta.
+  - k: Tip
+    t: Kauri dieback
+    img: Flickr_-_brewbooks_-_Waipoua_Forest_(07).jpg
+    d: "Clean your shoes at every station and stay on the boardwalk: kauri roots are shallow and fragile."
+    more: Kauri have very shallow, sensitive feeder roots spreading far beyond the trunk. That's why boardwalks keep feet off the ground, and why the pathogen spreads so easily on soil carried by visitors.
+heads: []
+tips:
+  - "Fuel up in Dargaville: options are sparse further north."
+  - The Kai Iwi Lakes campground books out in summer.
+links:
+  - label: "DOC: Waipoua Forest"
+    url: https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/waipoua-forest/

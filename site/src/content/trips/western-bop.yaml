@@ -1,0 +1,92 @@
+# Tauranga's falls & glowworms
+# Edit freely: the build checks every field against src/content.config.ts
+order: 21
+region: south
+kind: overnight
+title: Tauranga's falls & glowworms
+tagline: A reopened 35 m waterfall, a kiwi forest and glowworms in a public park.
+blurb: Feed the animals at Marshalls Animal Park, picnic at McLaren Falls Park (or paddle into its Mangapapa Canyon), see Te Rere o Ōmanawa from its new platforms, walk the kiwi forest to Otanewainuku's trig, and if you stay the night, return to McLaren Falls after dark for the glowworms. Mauao (Mount Maunganui) is the bonus summit.
+hero: Omanawa_Falls_2025.jpg
+gallery:
+  - Whataroa_Falls,_Otanewainuku_Reserve.jpg
+  - Otanewainuku_Reserve.jpg
+  - Lake_in_McLaren_Falls_Park_near_Tauranga,_New_Zealand.jpg
+  - Walking_up_Mount_Maunganui_09_(5645002843).jpg
+  - Omanawa_Falls.jpg
+  - Mysterious_McLaren_Falls.jpg
+  - McLaren_Waterfall.jpg
+  - McLaren-Falls-at-night-with-milkyway-and-galactic-kiwi.jpg
+  - Mangapapa_River_70.JPG
+  - Mauao_and_Beach.JPG
+  - View_from_Mount_Maunganui_mountain.jpg
+  - Mount_Maunganui_beach_08.jpg
+legs:
+  - [10599, 208633]
+  - [1409, 22066]
+  - [1370, 12762]
+  - [3448, 46515]
+  - [3310, 47040]
+best: Overnight in Tauranga or the Mount. Moonless nights for glowworms.
+stops:
+  - name: Marshalls Animal Park
+    approx: true
+    ll: [-37.68, 176.04]
+    type: animals
+    walk: 1–2 hr
+    note: Hands-on farm and exotic animals, Te Puna.
+  - name: McLaren Falls Park & Mangapapa Canyon
+    img: Lake_in_McLaren_Falls_Park_near_Tauranga,_New_Zealand.jpg
+    ll: [-37.8001, 176.0401]
+    type: falls
+    walk: Waterfall track 20 min · canyon paddle 2–3 hr
+    note: Paddle across Lake McLaren into the narrow, cliff-walled Mangapapa Canyon on a guided kayak or canoe tour (night tours show off its glowworms). Or return after dark for glowworms along the Waterfall Track.
+  - name: Te Rere o Ōmanawa / Ōmanawa Falls
+    img: Omanawa_Falls_2025.jpg
+    ll: [-37.8466, 176.0893]
+    type: falls
+    walk: Tracks & platforms
+    note: Reopened in December 2023 with safe viewing platforms. No access to the base.
+  - name: Otanewainuku trig & waterfall
+    img: Whataroa_Falls,_Otanewainuku_Reserve.jpg
+    ll: [-37.9035, 176.2042]
+    type: walk
+    walk: 2–3 hr return
+    note: Kiwi forest with a summit viewing platform over the Bay of Plenty.
+  - name: Mauao (Mount Maunganui)
+    img: Mauao_and_Beach.JPG
+    ll: [-37.632, 176.175]
+    type: view
+    walk: 45 min base track · 1 hr summit
+    note: The iconic summit at the harbour mouth.
+lookFor:
+  - k: Culture
+    t: Ngāti Hangarau
+    img: Omanawa_Falls.jpg
+    d: Ōmanawa Falls is a special place in the rohe of local hapū Ngāti Hangarau, who co-designed the new safe access.
+    more: For Ngāti Hangarau, Ōmanawa is a place of deep cultural significance. The falls were closed for years because of rockfalls and deaths, and the new access was designed with the hapū so visitors could see the falls safely and respectfully.
+  - k: Story
+    t: Underground power
+    img: Omanawa_Falls_2025.jpg
+    d: Ōmanawa was home to one of the first underground hydro power stations in the Southern Hemisphere, built in 1915.
+    more: The Ōmanawa Falls power station was built in 1915 to supply Tauranga, with the machinery placed in a chamber cut into rock near the base of the falls. It's an early example of small-scale hydro in the Bay of Plenty.
+  - k: Nature
+    t: Kiwi next door
+    img: Otanewainuku_Reserve.jpg
+    d: The Otanewainuku Kiwi Trust has brought kiwi back to this forest. Look for their probe holes in soft ground.
+    more: Otanewainuku is an unlogged forest of rimu, tawa and tōtara on the Kaimai side of Tauranga. Volunteers run trap lines across the forest, and kiwi released there now breed in the wild.
+  - k: Tip
+    t: Glowworm etiquette
+    img: McLaren-Falls-at-night-with-milkyway-and-galactic-kiwi.jpg
+    d: No torches on the glowworms, no flash. Let your eyes adjust for a few minutes.
+    more: McLaren Falls Park's glowworms live along damp banks on the Waterfall Track. They're easiest to see on dark, moonless nights. Use red light only to walk in, stay on the track and keep voices low.
+heads:
+  - "Ōmanawa: stay on the tracks and platforms. The old cliff route to the pool is permanently closed and dangerous."
+tips:
+  - McLaren Falls Park gates close at night; check the opening hours and park outside if needed.
+  - "Mangapapa Canyon is reached by water: book a guided kayak or canoe tour on Lake McLaren."
+  - "Mauao is tapu on top: no food on the summit."
+links:
+  - label: Mangapapa Canyon kayak and canoe tours
+    url: https://www.google.com/search?q=Mangapapa+Canyon+Lake+McLaren+kayak+tour
+  - label: Ōmanawa Falls (Tauranga City)
+    url: https://www.tauranga.govt.nz/Parks-and-recreation/Parks/Te-Rere-o-Omanawa-Omanawa-Falls

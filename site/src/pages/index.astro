@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import TripCard from '../components/TripCard.astro';
+import Icon from '../components/Icon.astro';
+import { getTrips, REGIONS, HOME, KIND, fmtDur, photo, credit } from '../lib/trips';
+
+const trips = await getTrips();
+const regionOrder = [...new Set(trips.map(t => t.region))];
+const stops = trips.reduce((a, t) => a + t.stops.length, 0);
+const falls = trips.reduce((a, t) => a + t.stops.filter(s => s.type === 'falls').length, 0);
+const heroRef = 'Waitakere_Ranges_from_Scenic_Drive.jpg';
+const ov = {
+  home: HOME.ll,
+  trips: trips.map(t => ({
+    id: t.id, n: t.n, title: t.title, tagline: t.tagline, col: t.col, kind: KIND[t.kind], region: t.region,
+    ll: t.route[0].ll, thumb: photo(t.hero, 520), first: fmtDur(t.firstSec),
+  })),
+};
+---
+<Base title="Get out of Torbay · North Island trips" description={`${trips.length} day trips and weekends from Torbay: waterfalls, wild beaches, volcanoes and glowworms.`} image={photo(heroRef, 1200)}>
+  <section class="home-hero">
+    <img src={photo(heroRef, 1920)} alt="" fetchpriority="high" />
+    <div class="wrap">
+      <div class="kicker">North Island · from Torbay</div>
+      <h1>Get out of <span class="grad">Torbay.</span></h1>
+      <p class="lede">Waterfalls, wild beaches, volcanoes and glowworms, grouped into trips you can actually do in a day or a weekend. Pick one. We'll drive.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">{trips.length}</div><div class="l">trips</div></div>
+        <div class="stat"><div class="n">{stops}</div><div class="l">stops</div></div>
+        <div class="stat"><div class="n">{falls}</div><div class="l">waterfalls</div></div>
+        <div class="stat"><div class="n">{trips.filter(t => t.kind === 'day').length}</div><div class="l">day trips</div></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#trips"><Icon name="menu" /> Browse the trips</a>
+        <a class="btn" href="#map"><Icon name="map" /> See them on a map</a>
+        <button class="btn" data-open-search><Icon name="search" /> Search</button>
+      </div>
+    </div>
+    <span class="credit-line"><a href={credit(heroRef).href} target="_blank" rel="noopener">Photo: Wikimedia Commons</a></span>
+  </section>
+
+  <section class="block" id="map">
+    <div class="wrap">
+      <div class="shead">
+        <div><div class="kicker">Where to?</div><h2>All {trips.length} trips on one map</h2><p>Tap a marker for the trip. Rings are straight-line distance from home.</p></div>
+      </div>
+      <div class="mapbox ovmap" data-map="overview" data-json={JSON.stringify(ov)}>
+        <div class="m"></div>
+        <button class="btn fullbtn">Full screen</button>
+      </div>
+      <div class="legend">
+        {regionOrder.map(r => <span><i style={`background:${REGIONS[r].color}`}></i>{REGIONS[r].label}</span>)}
+        <span><i class="home-key"></i>Torbay (home)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="trips">
+    <div class="wrap">
+      <div class="shead">
+        <div><div class="kicker">The trips</div><h2>Pick one</h2></div>
+        <div class="chips" role="group" aria-label="Filter trips">
+          <button class="chip on" data-k="all">All</button>
+          {Object.entries(KIND).map(([k, v]) => <button class="chip" data-k={k}>{v}s</button>)}
+        </div>
+      </div>
+      {regionOrder.map(r => (
+        <div class="region" id={`r-${r}`} style={`--c:${REGIONS[r].color}`}>
+          <h3><span class="d"></span>{REGIONS[r].label}</h3>
+          <div class="sub">{REGIONS[r].sub}</div>
+          <div class="grid">{trips.filter(t => t.region === r).map(t => <TripCard trip={t} />)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import { initOverview } from '../scripts/maps';
+    initOverview();
+    // kind filter: hides cards, empty regions and map markers
+    const chips = document.querySelectorAll<HTMLButtonElement>('.chip[data-k]');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.toggle('on', x === c));
+      const k = c.dataset.k!, shown = new Set<string>();
+      document.querySelectorAll<HTMLElement>('.card[data-trip]').forEach(card => {
+        const on = k === 'all' || card.dataset.kind === k; card.hidden = !on; if (on) shown.add(card.dataset.trip!);
+      });
+      document.querySelectorAll<HTMLElement>('.region').forEach(r => { r.hidden = !r.querySelector('.card:not([hidden])'); });
+      dispatchEvent(new CustomEvent('tripfilter', { detail: shown }));
+    }));
+  </script>
+</Base>

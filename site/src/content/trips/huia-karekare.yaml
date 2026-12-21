@@ -1,0 +1,102 @@
+# Huia, Whatipū & Karekare
+# Edit freely: the build checks every field against src/content.config.ts
+order: 2
+region: auckland
+kind: day
+title: Huia, Whatipū & Karekare
+tagline: "The wild south-west corner: waterfalls, a trig with a view, and The Piano's beach."
+blurb: Follow the Manukau shore to Huia for the Karamatura waterfall loop and Puriri Ridge, climb to the trig platform on Mt Donald McLean for the best view in the ranges, then cross to Karekare for its falls and the dunes of the Pararaha Valley.
+hero: Whatipu-Manukau_Heads_from_air.jpg
+gallery:
+  - Karekare_Falls_in_2008_02.jpg
+  - Te_Rau-o-te-Huia_Mount_Donald_McLean_20231228_123220_01_(cropped).jpg
+  - Karekare.jpg
+  - Huia,_Waitakere_City,_Auckland,_New_Zealand.jpg
+  - Karekare_Falls.jpg
+  - Karekare_Stream_in_Karekare.jpg
+  - Whatipu_Beach.jpg
+  - Whatipu_Lodge_20231228_125352_02.jpg
+  - Karamatura_Falls_01.jpg
+  - Karamatura_Falls_04.jpg
+  - Karamatura_Stream.jpg
+  - Cordyline_australis_in_Pararaha_Valley.jpg
+  - Pararaha_Stream,_North_Auckland_(1987)_(cropped).jpg
+  - Waitakere_Ranges,_Zion_Hill_Track_(10).JPG
+legs:
+  - [3740, 53408]
+  - [361, 2615]
+  - [926, 7944]
+  - [928, 6109]
+  - [3676, 45936]
+  - [161, 1114]
+best: Clear days for the view; check tides if you walk the beach to Pararaha.
+stops:
+  - name: Karamatura Falls loop
+    img: Karamatura_Falls_01.jpg
+    approx: true
+    ll: [-36.996, 174.566]
+    type: falls
+    walk: 1–1.5 hr loop · moderate
+    note: Bush valley above Huia with a pretty waterfall.
+  - name: Puriri Ridge Track
+    img: Karamatura_Stream.jpg
+    approx: true
+    ll: [-37.003, 174.583]
+    type: walk
+    walk: 1–2 hr · moderate
+    note: Ridge walk with views over the Manukau Harbour.
+  - name: Mt Donald McLean trig platform
+    img: Te_Rau-o-te-Huia_Mount_Donald_McLean_20231228_123220_01_(cropped).jpg
+    ll: [-37.0156, 174.5398]
+    type: view
+    walk: 15 min return from road
+    note: "Te Rau-o-te-Huia: a lookout over Whatipū, the Manukau Heads and the open Tasman."
+  - name: Whatipū caves & wetlands (optional)
+    img: Whatipu_Beach.jpg
+    ll: [-37.039, 174.508]
+    type: cave
+    walk: 1–2 hr · flat
+    note: Gravel road to the end of the world. Ship Rock and big sea caves.
+  - name: Karekare Falls & beach
+    img: Karekare_Falls_in_2008_02.jpg
+    ll: [-36.9858, 174.4825]
+    type: falls
+    walk: 10 min to the falls
+    note: The beach from the film The Piano.
+  - name: Pararaha Valley Track
+    img: Cordyline_australis_in_Pararaha_Valley.jpg
+    approx: true
+    ll: [-37.005, 174.485]
+    type: walk
+    walk: 2–4 hr · moderate
+    note: Dunes, wetland and a DOC-style campsite. Zion Hill Track links here; check it's open.
+lookFor:
+  - k: Story
+    t: HMS Orpheus, 1863
+    img: Whatipu-Manukau_Heads_from_air.jpg
+    d: "New Zealand's worst maritime disaster happened on the Manukau bar you can see from the trig: 189 lives were lost when the warship struck the sandbar."
+    more: HMS Orpheus was the flagship of the Royal Navy's Australia Station. It struck the shifting sandbar at the mouth of the Manukau Harbour on 7 February 1863 while carrying reinforcements, and broke up in heavy surf. The bar is still considered one of the most dangerous harbour entrances in the country.
+  - k: Culture
+    t: Te Kawerau ā Maki
+    img: Huia,_Waitakere_City,_Auckland,_New_Zealand.jpg
+    d: Mana whenua of the ranges. Many headlands here carry old pā sites.
+    more: The Manukau coast was rich in fish and shellfish, and the iwi had kāinga (settlements) and gardens around these bays. Look out for interpretation panels near the Huia and Whatipū car parks that tell part of that story.
+  - k: Nature
+    t: Dune wetlands
+    img: Whatipu_Beach.jpg
+    d: The Whatipū and Pararaha wetlands formed as sand built up along this coast over the last century. Listen for fernbirds in the raupō.
+    more: Whatipū is one of the few places in Auckland where the coastline is still growing outwards. Wind-blown sand from the Manukau bar built dunes, which trapped fresh water and created reedbeds, lagoons and swamp forest. Rare species such as the matuku (Australasian bittern) use these wetlands.
+  - k: Tip
+    t: Pick a direction
+    img: Karekare.jpg
+    d: Huia and Karekare are both reached via Scenic Drive. Doing both is a full, rewarding day.
+    more: Doing Huia first gives you the calm harbour side in the morning. Then drive back up and over to Karekare for the wild west coast in the afternoon, when the light on the cliffs is at its best.
+heads:
+  - Some Karekare tracks (Zion Hill) have only recently reopened after storm and subsidence work. Check the council status page.
+tips:
+  - "Whatipū Road is narrow and unsealed: allow time."
+  - No shops past Titirangi. Bring lunch.
+  - Karekare surf is unpatrolled outside summer weekends.
+links:
+  - label: Auckland Council track status
+    url: https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/default.aspx

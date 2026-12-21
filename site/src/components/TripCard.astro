@@ -1,0 +1,16 @@
+---
+import { type Trip, KIND, fmtDur, photo, srcset } from '../lib/trips';
+interface Props { trip: Trip }
+const { trip: t } = Astro.props;
+---
+<a class="card" href={`/trips/${t.id}/`} style={`--c:${t.col}`} data-trip={t.id} data-kind={t.kind} data-region={t.region}>
+  <div class="img">
+    <img src={photo(t.hero, 640)} srcset={srcset(t.hero, [400, 640, 960])} sizes="(min-width:1100px) 360px, (min-width:640px) 45vw, 100vw" alt="" loading="lazy" decoding="async" />
+    <span class="num">{t.n}</span>
+  </div>
+  <div class="b">
+    <div class="t">{t.title}</div>
+    <div class="n">{t.tagline}</div>
+    <div class="meta"><span>{KIND[t.kind]}</span>{t.firstSec != null && <span>{fmtDur(t.firstSec)} to stop 1</span>}<span>{t.stops.length} stops</span></div>
+  </div>
+</a>

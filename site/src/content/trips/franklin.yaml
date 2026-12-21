@@ -1,0 +1,95 @@
+# Patumāhoe waterfalls & the Botanic Gardens
+# Edit freely: the build checks every field against src/content.config.ts
+order: 9
+region: auckland
+kind: day
+title: Patumāhoe waterfalls & the Botanic Gardens
+tagline: A garden morning, then three waterfalls tucked into South Auckland's farmland.
+blurb: A gentle South Auckland garden and waterfall day. Start at the free Auckland Botanic Gardens in Manurewa, catch the Karaka lavender in summer, walk the old forest on Pukekohe Hill, then head west to Patumāhoe for a mossy reserve, the Mauku Waterfall in the Secret Waterfall Garden, and finally the broad curtain of Waitangi Falls near Glenbrook.
+hero: Waitangi_Falls,_Glenbrook_004.jpg
+gallery:
+  - Waitangi_Falls,_Glenbrook_003.jpg
+  - Waitangi_Falls,_Glenbrook_001.jpg
+  - Auckland_Botanic_Gardens_kz3.jpg
+  - Relective_Rose_Garden_2009.jpg
+  - Lake_-_Auckland_Botanic_Gardens_-_Auckland,_NZ_-_DSC08596.jpg
+  - Pōhutukawa_hybrid_(6708706957).jpg
+  - Cabbage_Trees,_Auckland_Botanic_Garden.jpg
+  - Waterside_with_Moo_Cafe_-_Auckland_Botanic_Gardens_-_Auckland,_NZ_-_DSC08448.jpg
+  - Scene_-_Auckland_Botanic_Gardens_-_Auckland,_NZ_-_DSC08409.jpg
+  - Auckland_Botanic_Gardens_12.jpg
+  - Alice_Eaves_Scenic_Reserve.jpg
+  - Eaves_Bush_path.jpg
+  - Pukekohe_Hill.jpg
+  - War_memorial_hall,_Patumahoe,_2008.jpg
+legs:
+  - [2514, 46116]
+  - [1470, 17316]
+  - [1218, 14241]
+  - [860, 11192]
+  - [461, 3516]
+  - [831, 10210]
+best: December–January for lavender; after rain for the waterfalls. Check the Secret Waterfall Garden's opening days before you go.
+stops:
+  - name: Auckland Botanic Gardens
+    img: Lake_-_Auckland_Botanic_Gardens_-_Auckland,_NZ_-_DSC08596.jpg
+    ll: [-37.013, 174.9075]
+    type: garden
+    walk: 1–2 hr
+    note: 64 ha in Manurewa, free entry, with superb native plant collections, a rose garden and a lake.
+  - name: Karaka lavender farm
+    approx: true
+    ll: [-37.115, 174.87]
+    type: garden
+    walk: 30–60 min
+    note: Location approximate. Peak flowering is mid-summer.
+  - name: Alice Eaves Scenic Reserve
+    img: Alice_Eaves_Scenic_Reserve.jpg
+    approx: true
+    ll: [-37.195, 174.921]
+    type: walk
+    walk: 30 min
+    note: A remnant of the original forest on Pukekohe Hill.
+  - name: Henry's Scenic Reserve
+    approx: true
+    ll: [-37.187, 174.838]
+    type: falls
+    walk: 20 min loop
+    note: "On Hunter Road, east of Patumāhoe: mossy boulders and a small waterfall."
+  - name: Secret Waterfall Garden (Mauku Waterfall)
+    ll: [-37.1956, 174.812]
+    type: falls
+    walk: Garden walk · small fee
+    note: "Formerly Wrights Watergardens: lily ponds and paths around the Mauku Waterfall in an old quarry, with a café."
+  - name: Waitangi Falls
+    img: Waitangi_Falls,_Glenbrook_003.jpg
+    ll: [-37.2245, 174.7423]
+    type: falls
+    walk: 10 min return
+    note: A wide curtain of water a short walk from the end of Waitangi Falls Road, near Glenbrook. Best after rain.
+lookFor:
+  - k: Geology
+    t: Pukekohe's red soil
+    img: Pukekohe_Hill.jpg
+    d: The famous market gardens grow on rich soils from the South Auckland volcanic field.
+    more: The district's rich, friable soils come from volcanic ash and weathered basalt from the South Auckland Volcanic Field, which erupted between roughly 1.5 million and 500,000 years ago. Combined with a mild climate, they make the Pukekohe area one of the country's most important vegetable-growing districts.
+  - k: Nature
+    t: Native plant library
+    img: Auckland_Botanic_Gardens_kz3.jpg
+    d: The Botanic Gardens' native collections show plants from all over the country, labelled. A great place to learn names before a big walk.
+    more: "The Auckland Botanic Gardens hold large collections of threatened native plants, some found in only one or two places in the wild. Look for the gardens planted by region: they're a quick tour of New Zealand's plant life."
+  - k: Story
+    t: A quarry turned garden
+    img: War_memorial_hall,_Patumahoe,_2008.jpg
+    d: The Secret Waterfall Garden wraps lily ponds and paths around the Mauku Waterfall in an old rock quarry.
+    more: The site once had a waterwheel powering a flax mill, then became a rock quarry, and was later planted with water lily and lotus ponds as Wrights Watergardens. It reopened under new owners and a new name in 2024. There's a small entry fee, and the café looks straight onto the falls.
+heads: []
+tips:
+  - The Secret Waterfall Garden charges a small garden fee; meals extra.
+  - Pukekohe has good roadside vegetable stalls.
+  - "\"Franklin\" is the local name for this rural corner of South Auckland (the old Franklin District), so you won't find it as a town on the map."
+links:
+  - label: Auckland Botanic Gardens
+    url: https://www.aucklandbotanicgardens.co.nz
+  - label: Secret Waterfall Garden
+    url: https://www.google.com/search?q=Secret+Waterfall+Garden+Patumahoe

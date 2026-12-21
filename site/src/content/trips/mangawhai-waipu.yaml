@@ -1,0 +1,98 @@
+# Mangawhai, Langs & Waipū
+# Edit freely: the build checks every field against src/content.config.ts
+order: 11
+region: north
+kind: day
+title: Mangawhai, Langs & Waipū
+tagline: Clifftop walking, Scottish history, and a free glowworm cave.
+blurb: Coffee in a mosaic café at Kaiwaka, then the spectacular Mangawhai Cliffs Walkway. Climb the Langsview Track for views over Bream Bay, explore the rock shelves at Waipū Cove, and finish underground among the glowworms of Waipū Caves, with Piroa Falls on the way home.
+hero: Beach_(2053318371).jpg
+gallery:
+  - Kaiwaka_town.jpg
+  - Waipu_Caves,_Waipu,_New_Zealand_(Unsplash).jpg
+  - Mangawhai_Heads_Beach.jpg
+  - Mangawhai_Heads_Beach_Pano_(1436851431).jpg
+  - Mangawhai_Heads_Lookout_-_panoramio.jpg
+  - Sail_Rock_from_Mangawhai_Heads_(14086103414).jpg
+  - Langs_Beach._Northland_NZ_(20107502666).jpg
+  - Waipu_Cove._Beam_Bay._(20051868286).jpg
+  - Waipu_cove.jpg
+  - Weathered_limestone_(20125209969).jpg
+  - Brynderwyn_Range_viewed_from_Mangawhai_Heads.jpg
+legs:
+  - [4245, 82259]
+  - [1347, 18956]
+  - [854, 8002]
+  - [690, 4812]
+  - [1604, 24439]
+  - [1881, 23070]
+best: Start the cliffs walk 2–3 hours before low tide to return along the beach.
+stops:
+  - name: Eutopia Café, Kaiwaka
+    img: Kaiwaka_town.jpg
+    ll: [-36.1611, 174.4436]
+    type: food
+    walk: ""
+    note: A Hundertwasser-style mosaic café on SH1.
+  - name: Mangawhai Cliffs Walkway
+    img: Mangawhai_Heads_Lookout_-_panoramio.jpg
+    ll: [-36.089, 174.596]
+    type: walk
+    walk: 2–3 hr loop via beach
+    note: Clifftop track with views to the Hen and Chicken Islands.
+  - name: Langsview & Tanekaha tracks
+    img: Brynderwyn_Range_viewed_from_Mangawhai_Heads.jpg
+    approx: true
+    ll: [-36.062, 174.548]
+    type: walk
+    walk: 2–4 hr
+    note: Ridge-top section of Te Araroa with a trig side track, falls and an old kauri dam.
+  - name: Langs Beach & Waipū 'pancake rocks'
+    img: Langs_Beach._Northland_NZ_(20107502666).jpg
+    approx: true
+    ll: [-36.04, 174.528]
+    type: beach
+    walk: Rock pools
+    note: Layered rock shelves and pōhutukawa.
+  - name: Waipū Caves
+    img: Waipu_Caves,_Waipu,_New_Zealand_(Unsplash).jpg
+    ll: [-35.9343, 174.3493]
+    type: cave
+    walk: Wade in · 30–60 min
+    note: Free, unguided limestone cave with glowworms. Torch and old shoes.
+  - name: Piroa Falls
+    ll: [-36.0654, 174.3896]
+    type: falls
+    walk: Short bush walk
+    note: Tall forest waterfall near the Brynderwyns.
+lookFor:
+  - k: Story
+    t: Highland Scots
+    img: Waipu_Cove._Beam_Bay._(20051868286).jpg
+    d: Waipū was settled in the 1850s by Scottish families who sailed via Nova Scotia under Rev. Norman McLeod. The Highland Games run every New Year's Day.
+    more: Norman McLeod led his congregation from Scotland to Nova Scotia, then to Australia, and finally to Waipū, where several shiploads arrived in the 1850s. The Waipū Museum tells the story well, and the Highland Games every New Year's Day are among the oldest in the Southern Hemisphere.
+  - k: Nature
+    t: Tara iti / fairy tern
+    img: Mangawhai_Heads_Beach_Pano_(1436851431).jpg
+    d: New Zealand's rarest breeding bird nests on Mangawhai Spit. Respect fenced areas.
+    more: Tara iti nest in scrapes on open sand, so a single footstep or dog can destroy a nest. Only around 40 birds remain, and DOC rangers and volunteers guard the nesting sites every summer.
+  - k: Nature
+    t: Glowworms
+    img: Waipu_Caves,_Waipu,_New_Zealand_(Unsplash).jpg
+    d: They're the larvae of a fungus gnat, fishing with sticky silk threads. Lights off, voices low, no touching.
+    more: A glowworm's light comes from a chemical reaction in its tail. Each larva hangs dozens of silk threads coated in sticky droplets, and insects attracted by the light get caught. Torchlight makes them dim their glow, so turn yours off and wait.
+  - k: Geology
+    t: Limestone country
+    img: Weathered_limestone_(20125209969).jpg
+    d: Waipū Caves formed as slightly acidic water dissolved limestone laid down on an ancient seafloor.
+    more: The limestone around Waipū formed from shells and skeletons of sea creatures on an ancient seafloor, later lifted above sea level. Rainwater, slightly acidic from soil, slowly dissolves it, carving caves, sinkholes and the fluted rock outcrops you'll see in the farm paddocks.
+heads:
+  - "Waipū Caves are wild caves: expect knee-deep water and slippery rock. Don't enter after heavy rain."
+tips:
+  - Bring two torches each and a change of clothes for the caves.
+  - Waipū Caves Farm Park nearby offers camping and farm stays.
+links:
+  - label: "DOC: Mangawhai Cliffs Walkway"
+    url: https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/waipu-area/things-to-do/mangawhai-cliffs-walkway/
+  - label: "DOC: Langsview Track"
+    url: https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/waipu-area/things-to-do/langsview-track/

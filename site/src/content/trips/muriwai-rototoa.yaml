@@ -1,0 +1,83 @@
+# Muriwai & the Kaipara edge
+# Edit freely: the build checks every field against src/content.config.ts
+order: 3
+region: auckland
+kind: day
+title: Muriwai & the Kaipara edge
+tagline: Thousands of gannets, pillow lava, hot pools and a crystal dune lake.
+blurb: Stand metres from a mainland gannet colony, explore the sea caves and ancient pillow lava at Māori Bay, soak at Parakai, then head up the South Kaipara peninsula to swim in Lake Rototoa (Ototoa on many maps), one of the clearest lakes in the region.
+hero: Muriwai_Beach_gannet_colony.jpg
+gallery:
+  - Maukatia_Gannet_Path_20250104_145533.jpg
+  - Parakai,_Helensville,_NZ.JPG
+  - Maukatia_Gannet_Path_20250104_145512.jpg
+  - Lake_Rototoa_New_Zealand_2.JPG
+  - Sunset_at_Bethells_Beach_2003-04-12.jpg
+  - Muriwai_gannet_nesting.jpg
+  - Muriwai_gannets.JPG
+  - Australasian_Gannet_greeting_mate.jpg
+  - Australasian_Gannet_colony_at_Otakamiro_Point,_Muriwai.jpg
+  - Lake_Rototoa_New_Zealand_1.JPG
+  - Muriwai_Beach_02.jpg
+  - Muriwai_surf.jpg
+  - Muriwai_Beach_-_reflections.jpg
+legs:
+  - [2964, 44415]
+  - [748, 3854]
+  - [1704, 29528]
+  - [1640, 27729]
+best: August to March, when the gannets are nesting (chicks from November). Low tide for the caves.
+stops:
+  - name: Muriwai gannet colony
+    img: Muriwai_Beach_gannet_colony.jpg
+    ll: [-36.833, 174.43]
+    type: animals
+    walk: 20 min to viewing platforms
+    note: "Takapu Refuge: one of the few mainland gannet colonies anywhere."
+  - name: Māori Bay sea caves & pillow lava
+    img: Maukatia_Gannet_Path_20250104_145533.jpg
+    approx: true
+    ll: [-36.845, 174.432]
+    type: cave
+    walk: 30 min · low tide
+    note: Bulbous pillow lava formed when lava erupted underwater, millions of years ago.
+  - name: Parakai hot pools
+    img: Parakai,_Helensville,_NZ.JPG
+    ll: [-36.6575, 174.429]
+    type: hot
+    walk: Soak
+    note: Geothermal pools near Helensville.
+  - name: Lake Rototoa (Ototoa)
+    img: Lake_Rototoa_New_Zealand_2.JPG
+    ll: [-36.5135, 174.2375]
+    type: beach
+    walk: Swim & picnic
+    note: A dune lake on the South Kaipara Head. Clear, quiet, great for kayaks.
+lookFor:
+  - k: Nature
+    t: Gannet life cycle
+    img: Australasian_Gannet_greeting_mate.jpg
+    d: Young gannets fly across the Tasman to Australia on their first flight and return years later to breed on the same cliff.
+    more: "Takapu (Australasian gannets) return to the colony from about August, pair up, and raise a single chick each season. Chicks hatch from around November and fledge by about March. Watch how they nest just out of pecking reach of each other: the spacing is remarkably regular."
+  - k: Geology
+    t: Pillow lava
+    img: Maukatia_Gannet_Path_20250104_145512.jpg
+    d: At Māori Bay you can see the rounded 'pillows' formed when lava met seawater. It's a textbook site geologists visit from around the world.
+    more: "Pillow lava forms when lava erupts under water: each blob chills and crusts over instantly, then bursts and buds another blob. The pillows at Māori Bay come from the same ancient volcanic activity that built the Waitākere Ranges, and they show the eruptions happened on the seafloor."
+  - k: Culture
+    t: Ngāti Whātua o Kaipara
+    img: Lake_Rototoa_New_Zealand_2.JPG
+    d: The Kaipara is their ancestral harbour. It is one of the largest natural harbours on Earth.
+    more: Ngāti Whātua o Kaipara are the iwi of the southern Kaipara. The harbour has long been a food basket, with mudflats and channels full of fish, and was a highway for waka travelling between Auckland and the north.
+  - k: Tip
+    t: Smell warning
+    img: Muriwai_gannet_nesting.jpg
+    d: A gannet colony is loud and pungent. Kids love it.
+    more: "Stand upwind if you can. It's worth it: the birds are close enough to see their blue-ringed eyes and the buff-yellow heads of the adults."
+heads: []
+tips:
+  - Muriwai Beach is a 4WD road in places. Keep clear of vehicles.
+  - Some Muriwai tracks were damaged in the 2023 storms; follow the signs.
+links:
+  - label: Muriwai Regional Park
+    url: https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/regional-parks

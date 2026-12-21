@@ -1,0 +1,74 @@
+# Gibbs Farm open day
+# Edit freely: the build checks every field against src/content.config.ts
+order: 4
+region: auckland
+kind: day
+title: Gibbs Farm open day
+tagline: Saturday 20 February 2027. Giant sculptures on the Kaipara, giraffes included.
+blurb: A private 400 ha sculpture park on the edge of the Kaipara Harbour, with monumental works by artists such as Anish Kapoor, Richard Serra and Andy Goldsworthy, plus a menagerie that includes giraffes, zebras and emus. Pair it with a swim at Omeru's waterfall pools on the way home.
+hero: Venet_88.5_Arc_x_8_2012_5.jpg
+gallery:
+  - Omeru_Scenic_Reserve.jpg
+  - Riverhead_Tavern.jpg
+  - Omeru_Stream,_Omeru_Scenic_Reserve,_Kaukapakapa.jpg
+  - Kaukapakapa_sign2.jpg
+  - Venet_sculpture_at_Gibbs_Farm.jpg
+  - Gibbs_Farm_Lilypad_And_Dragonfly.jpg
+  - New_Zealand_landfall_-_Kaipara_Harbour,_16_Aug._2010_-_Flickr_-_PhillipC.jpg
+legs:
+  - [2842, 43800]
+  - [1509, 16475]
+  - [2464, 32800]
+best: "Your noted date: Saturday 20 Feb 2027. Gates are typically 10am–2pm on visitor days."
+stops:
+  - name: Gibbs Farm
+    img: Venet_sculpture_at_Gibbs_Farm.jpg
+    ll: [-36.523, 174.435]
+    type: culture
+    walk: 6–7 km · 3–4 hr · hilly
+    note: Entry by confirmed booking only. Bring water, hat and comfortable shoes.
+  - name: Omeru Scenic Reserve
+    img: Omeru_Scenic_Reserve.jpg
+    approx: true
+    ll: [-36.583, 174.5205]
+    type: falls
+    walk: 30–60 min · easy
+    note: Waterfall, swimming holes and an old pā site near Kaukapakapa.
+  - name: Riverhead (late lunch)
+    img: Riverhead_Tavern.jpg
+    ll: [-36.755, 174.587]
+    type: food
+    walk: ""
+    note: Historic riverside tavern on the way home.
+lookFor:
+  - k: Story
+    t: Land as canvas
+    img: Venet_88.5_Arc_x_8_2012_5.jpg
+    d: Look for Kapoor's huge red trumpet 'Dismemberment', Serra's steel wall 'Te Tuhirangi Contour' and Goldsworthy's arches stepping into the harbour.
+    more: Most works were commissioned for their exact spot, so the hills and the harbour are part of each piece. Kapoor's 'Dismemberment, Site 1' is a huge red fabric tube stretched across a gully; Serra's 'Te Tuhirangi Contour' is a 250 m long steel wall following the land's contour. Other artists include Neil Dawson, Bernar Venet, Maya Lin and Len Lye.
+  - k: Nature
+    t: Kaipara light
+    img: New_Zealand_landfall_-_Kaipara_Harbour,_16_Aug._2010_-_Flickr_-_PhillipC.jpg
+    d: The harbour drains to vast mudflats at low tide. Many works are placed to play with that changing horizon.
+    more: The Kaipara is a vast, shallow harbour with a huge tidal range, so the view changes all day. Some works seem to float on the water at high tide and stand above mudflats at low tide.
+  - k: Tip
+    t: Pace yourself
+    img: Gibbs_Farm_Lilypad_And_Dragonfly.jpg
+    d: It's a 3–4 hour walk on grass and paths with real hills.
+    more: The circuit is long and exposed. Wear proper shoes, bring water and a hat, and allow time to sit with the bigger works. The farm's exotic animals, such as giraffes and zebras, are a bonus along the way.
+  - k: Culture
+    t: Ngāti Whātua
+    img: Omeru_Stream,_Omeru_Scenic_Reserve,_Kaukapakapa.jpg
+    d: The southern Kaipara is Ngāti Whātua o Kaipara country, with deep histories of harbour life.
+    more: The farm sits on land within the rohe (tribal area) of Ngāti Whātua o Kaipara. As elsewhere around the harbour, the hills and inlets carry names and stories far older than the sculptures.
+heads:
+  - Gibbs Farm is private and normally opens only on weekdays by appointment. Weekend days are rare, usually ticketed charity fundraisers. Make sure your 20 Feb booking or ticket is confirmed; access needs the confirmation.
+tips:
+  - No drones, ever.
+  - "Picnic lunch: there's no café on site."
+  - "Sunscreen: very little shade."
+links:
+  - label: Gibbs Farm bookings
+    url: https://bookings.gibbsfarm.org.nz
+  - label: Gibbs Farm
+    url: https://www.gibbsfarm.org.nz

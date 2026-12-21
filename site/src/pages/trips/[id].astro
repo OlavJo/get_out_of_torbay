@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  getTrips, REGIONS, HOME, KIND, TYPE, CATCOL, fmtDur, fmtKm, photo, srcset, credit, caption,
+  gmapsDir, gmapsRoute, appleDir,
+} from '../../lib/trips';
+
+export async function getStaticPaths() {
+  const trips = await getTrips();
+  return trips.map((t, i) => ({ params: { id: t.id }, props: { t, prev: trips[i - 1], next: trips[i + 1] } }));
+}
+const { t, prev, next } = Astro.props;
+const R = REGIONS[t.region];
+
+// Optional: driving routes fetched at build time by `npm run routes` (see README).
+const prebuilt = import.meta.glob<{ default: Record<string, [number, number][][]> }>('../../data/routes.json', { eager: true });
+const routes = Object.values(prebuilt)[0]?.default ?? {};
+
+const stopsJson = t.stops.map(s => ({
+  ...s, thumb: s.img ? photo(s.img, 520) : undefined, typeLabel: TYPE[s.type], dir: gmapsDir(s.ll),
+}));
+const names = [HOME.name, ...t.route.map(s => s.name)];
+const mapJson = JSON.stringify({ id: t.id, col: t.col, home: HOME.ll, stops: stopsJson, legs: t.legs, route: routes[t.id] ?? null, names });
+const lb = `g-${t.id}`;
+const pic = (ref: string) => ({ 'data-lb': lb, 'data-src': photo(ref, 1600), 'data-cap': caption(ref), 'data-credit': credit(ref).href });
+const offlineUrls = JSON.stringify([
+  `/trips/${t.id}/`,
+  photo(t.hero, 1280), photo(t.hero, 800), photo(t.hero, 480),
+  ...t.gallery.map(g => photo(g, 480)), ...t.gallery.map(g => photo(g, 1600)),
+  ...t.stops.filter(s => s.img).map(s => photo(s.img!, 240)), ...stopsJson.filter(s => s.thumb).map(s => s.thumb!),
+  ...t.lookFor.filter(l => l.img).map(l => photo(l.img!, 640)),
+]);
+const sections = [
+  ['overview', 'Overview', 'up'], ['drive', 'The drive', 'car'], ['ground', 'On the ground', 'walk'],
+  ['look', 'Look out for', 'view'], ['prep', 'Before you go', 'check'], ['gallery', 'Gallery', 'image'],
+] as const;
+const first = t.route[0];
+---
+<Base title={`${t.title} · Get out of Torbay`} description={t.tagline} image={photo(t.hero, 1200)} color={t.col}>
+  <main data-pagefind-body>
+    <section class="thero">
+      <img class="hero-img" src={photo(t.hero, 1280)} srcset={srcset(t.hero, [480, 800, 1280, 1920])} sizes="100vw" alt={caption(t.hero)} fetchpriority="high" data-pagefind-meta="image[src]" />
+      <div class="wrap">
+        <div class="kicker">{R.label} · Trip {t.n} · {KIND[t.kind]}</div>
+        <h1>{t.title}</h1>
+        <p class="tag">{t.tagline}</p>
+        <div class="facts" data-pagefind-ignore>
+          {t.firstSec != null && <span class="first"><Icon name="car" /> {fmtDur(t.firstSec)} to {first.name}</span>}
+          <span><Icon name="pin" /> {t.stops.length} stops</span>
+          {t.totSec != null && <span><Icon name="clock" /> {fmtDur(t.totSec)} driving in total</span>}
+        </div>
+      </div>
+      <span class="credit-line"><a href={credit(t.hero).href} target="_blank" rel="noopener" data-pagefind-ignore>Photo: Wikimedia Commons</a></span>
+    </section>
+
+    <nav class="toc" aria-label="On this page" data-pagefind-ignore>
+      <div class="wrap">{sections.map(([id, label, ico]) => <a href={`#${id}`} data-sec={id}><Icon name={ico} />{label}</a>)}</div>
+    </nav>
+
+    <div class="wrap">
+      <section class="tsec" id="overview">
+        <div class="two">
+          <div>
+            <p class="blurb">{t.blurb}</p>
+            {t.best && <div class="best"><Icon name="sun" /><div><b>When to go.</b> {t.best}</div></div>}
+            {t.heads.length > 0 && <ul class="heads">{t.heads.map(h => <li><Icon name="warn" /><span>{h}</span></li>)}</ul>}
+          </div>
+          <div class="btnrow" style="align-content:flex-start" data-pagefind-ignore>
+            <a class="btn primary" href={gmapsRoute(t)} target="_blank" rel="noopener"><Icon name="nav" /> Whole route in Google Maps</a>
+            <button class="btn" data-share><Icon name="share" /> Share this trip</button>
+            <a class="btn" href="#prep"><Icon name="offline" /> Save for offline</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="tsec" id="drive">
+        <div class="kicker">From Torbay</div>
+        <h2><Icon name="car" /> The drive</h2>
+        <div class="two">
+          <div class="mapbox" data-map="route" data-json={mapJson} data-pagefind-ignore>
+            <div class="m"></div>
+            <span class="state">Loading route…</span>
+            <div class="tools"><button data-reset>Reset</button></div>
+            <button class="btn fullbtn">Full screen</button>
+          </div>
+          <div>
+            {t.legs && (
+              <div class="totals" data-pagefind-ignore>
+                <div><b>{fmtDur(t.firstSec)}</b><span>to stop 1</span></div>
+                <div><b>{fmtDur(t.totSec)}</b><span>driving</span></div>
+                <div><b>{fmtKm(t.totM)}</b><span>one way</span></div>
+              </div>
+            )}
+            <ol class="timeline" data-legs={t.id}>
+              <li><div class="pt home"><b>Torbay</b> <span class="muted">· home</span></div></li>
+              {t.route.map((s, k) => (
+                <li>
+                  <div class={`leg ${k === 0 ? 'first' : ''}`}><Icon name="car" /> {t.legs ? `${fmtDur(t.legs[k][0])} · ${fmtKm(t.legs[k][1])}` : 'drive'}</div>
+                  <div class="pt" data-n={t.stops.indexOf(s) + 1}><b>{s.name}</b></div>
+                </li>
+              ))}
+            </ol>
+            <p class="muted" style="font-size:13px">Free-flow estimates from OSRM. Add time for traffic, gravel roads and stops. Tap a leg to zoom to it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tsec" id="ground">
+        <div class="kicker">The stops</div>
+        <h2><Icon name="walk" /> On the ground</h2>
+        <div class="mapbox" data-map="local" data-json={mapJson} data-pagefind-ignore>
+          <div class="m"></div>
+          <div class="tools"><button data-layer="topo" class="on">Topo</button><button data-layer="sat">Satellite</button><button data-layer="dark">Dark</button><button data-reset>Reset</button></div>
+          <button class="btn fullbtn">Full screen</button>
+        </div>
+        <div class="stops" data-stops={t.id}>
+          {t.stops.map((s, i) => (
+            <article class={`stop ${s.side ? 'side' : ''}`} data-i={i} id={`stop-${i + 1}`}>
+              {s.img ? <button class="ph" {...pic(s.img)} aria-label={`Photo of ${s.name}`}><img src={photo(s.img, 240)} alt="" loading="lazy" decoding="async" /></button> : <div class="ph"></div>}
+              <div>
+                <div class="t"><span class="no" data-pagefind-ignore>{i + 1}</span><span>{s.name}</span></div>
+                <div class="w">{TYPE[s.type]}{s.walk && ` · ${s.walk}`}</div>
+                {s.note && <div class="n">{s.note}</div>}
+                {(s.side || s.approx) && <div class="tags">{s.side && <span class="tagx">side trip</span>}{s.approx && <span class="tagx">≈ position approximate</span>}</div>}
+                <div class="acts" data-pagefind-ignore>
+                  <button class="btn" data-show><Icon name="pin" /> Map</button>
+                  <a class="btn" href={gmapsDir(s.ll)} target="_blank" rel="noopener">Google</a>
+                  <a class="btn" href={appleDir(s.ll, s.name)} target="_blank" rel="noopener">Apple</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {t.lookFor.length > 0 && (
+        <section class="tsec" id="look">
+          <div class="kicker">Culture, geology, nature, stories</div>
+          <h2><Icon name="view" /> Look out for</h2>
+          <div class="looks">
+            {t.lookFor.map(l => (
+              <article class="look" style={`--k:${CATCOL[l.k]}`}>
+                {l.img && <button class="img" {...pic(l.img)} aria-label={`Photo: ${l.t}`}><img src={photo(l.img, 640)} alt="" loading="lazy" decoding="async" /></button>}
+                <div class="b">
+                  <div class="cat"><Icon name={l.k} />{l.k}</div>
+                  <h3>{l.t}</h3>
+                  <p>{l.d}</p>
+                  {l.more && <details><summary>More</summary><p>{l.more}</p></details>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="tsec" id="prep">
+        <div class="kicker">Practicalities</div>
+        <h2><Icon name="check" /> Before you go</h2>
+        <div class="two">
+          <div>
+            {t.tips.length > 0 && <ul class="plist">{t.tips.map(x => <li><Icon name="check" /><span>{x}</span></li>)}</ul>}
+          </div>
+          <div>
+            {t.links.length > 0 && <ul class="plist">{t.links.map(l => <li><Icon name="link" /><a href={l.url} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>}
+            <div class="offline" data-pagefind-ignore>
+              <b><Icon name="offline" /> Save for offline</b>
+              <p>Reception is patchy at many of these spots. Save this trip on your phone before you leave: the page, its photos and any map areas you've already looked at will work without signal.</p>
+              <button class="btn primary" data-offline={offlineUrls}>Save this trip</button><span class="st" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {t.gallery.length > 0 && (
+        <section class="tsec" id="gallery" data-pagefind-ignore>
+          <div class="kicker">{t.gallery.length} photos · tap to enlarge</div>
+          <h2><Icon name="image" /> Gallery</h2>
+          <div class="gallery">
+            {t.gallery.map(g => <button {...pic(g)} aria-label={caption(g)}><img src={photo(g, 480)} alt={caption(g)} loading="lazy" decoding="async" /></button>)}
+          </div>
+        </section>
+      )}
+
+      <nav class="pn" aria-label="More trips" data-pagefind-ignore>
+        {prev ? <a href={`/trips/${prev.id}/`}><small>← Trip {prev.n}</small>{prev.title}</a> : <span></span>}
+        {next ? <a class="nx" href={`/trips/${next.id}/`}><small>Trip {next.n} →</small>{next.title}</a> : <a class="nx" href="/#trips"><small>All trips →</small>Back to the list</a>}
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    import { initTripMaps } from '../../scripts/maps';
+    import { initTripPage } from '../../scripts/trip';
+    initTripMaps();
+    initTripPage();
+  </script>
+</Base>

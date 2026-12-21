@@ -1,0 +1,6 @@
+---
+import { P } from '../lib/icons';
+interface Props { name: string; class?: string; size?: number }
+const { name, class: cls = '', size } = Astro.props;
+---
+<svg class={`ico ${cls}`} viewBox="0 0 24 24" aria-hidden="true" width={size} height={size} set:html={P[name] ?? P.walk} />

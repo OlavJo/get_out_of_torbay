@@ -1,0 +1,81 @@
+# Musick Point to Whitford
+# Edit freely: the build checks every field against src/content.config.ts
+order: 6
+region: auckland
+kind: day
+title: Musick Point to Whitford
+tagline: Art deco radio station, a colonial village and one of the country's great private gardens.
+blurb: "An easy, varied east Auckland loop: the headland at Musick Point with its 1930s radio station, a step back into the 1840s at Howick Historical Village, the waterfalls and borders of Ayrlies Garden, and a coastal farm-park walk at Duder."
+hero: 2_Musick_Pt.jpg
+gallery:
+  - Old_cottage_and_church_in_Howick_Historical_Village.jpg
+  - Flickr_-_brewbooks_-_Waterfall_at_Ayrlies_(4).jpg
+  - Musick_Point_Seen_From_Above_West.jpg
+  - Musick_Memorial_Radio_Station_Auckland_NZ_2009.jpg
+  - Howick_Historical_Village.jpg
+  - Sod_cottage_at_the_Howick_Historical_Village.jpg
+  - Duder_Park_near_Auckland_New_Zealand.jpg
+  - Duder_Regional_Park,_New_Zealand_(7).JPG
+legs:
+  - [3017, 46371]
+  - [912, 8133]
+  - [1110, 12227]
+  - [1747, 17708]
+best: Spring and early summer for the gardens.
+stops:
+  - name: Musick Point
+    img: Musick_Point_Seen_From_Above_West.jpg
+    ll: [-36.8472, 174.9014]
+    type: view
+    walk: 30–45 min
+    note: Named after Pan Am pilot Edwin Musick. The art deco radio building dates from the 1930s.
+  - name: Howick Historical Village
+    img: Old_cottage_and_church_in_Howick_Historical_Village.jpg
+    ll: [-36.9074, 174.9027]
+    type: culture
+    walk: 1–2 hr
+    note: Restored 1840s–1880s fencible settlement buildings; look for live days.
+  - name: Ayrlies Garden
+    img: Flickr_-_brewbooks_-_Waterfall_at_Ayrlies_(4).jpg
+    approx: true
+    ll: [-36.935, 174.975]
+    type: garden
+    walk: 1–2 hr
+    note: Celebrated garden at Whitford with waterfalls and wetlands. Check opening and fees.
+  - name: Duder Regional Park
+    img: Duder_Regional_Park,_New_Zealand_(7).JPG
+    approx: true
+    ll: [-36.887, 175.091]
+    type: walk
+    walk: 1.5–2 hr loop
+    note: Farm-park peninsula with a pā site and views to Waiheke.
+lookFor:
+  - k: Story
+    t: Fencibles
+    img: Sod_cottage_at_the_Howick_Historical_Village.jpg
+    d: Howick began as a settlement of retired British soldiers (fencibles) who farmed and stood ready to defend early Auckland.
+    more: The Royal New Zealand Fencible Corps was made up of retired soldiers who came to New Zealand with their families from 1847. They got a cottage and land in exchange for military duty, and founded Howick, Panmure, Ōnehunga and Ōtāhuhu as a defensive ring around early Auckland.
+  - k: Culture
+    t: Ngāi Tai ki Tāmaki
+    img: Duder_Park_near_Auckland_New_Zealand.jpg
+    d: The iwi of this coast. Duder's headland pā overlooks the Tāmaki Strait.
+    more: Ngāi Tai ki Tāmaki trace their arrival to the Tainui waka. Their lands ran along the coast from Tāmaki to the Hauraki Gulf, and headlands like Duder held pā overlooking important fishing grounds and canoe routes.
+  - k: Nature
+    t: Garden wetlands
+    img: Flickr_-_brewbooks_-_Waterfall_at_Ayrlies_(4).jpg
+    d: Ayrlies has a restored wetland that draws native birds such as pūkeko and dabchicks.
+    more: Ayrlies was created over decades from bare farmland. Its later wetland project shows how quickly native birds return once there's water, cover and food.
+  - k: Tip
+    t: Golf course access
+    img: Musick_Memorial_Radio_Station_Auckland_NZ_2009.jpg
+    d: "Musick Point is reached through the golf course: keep to the path."
+    more: The walk to the point crosses fairways, so watch for golfers and keep to the marked route. The headland itself has sweeping views across to Rangitoto and the Tāmaki Strait.
+heads: []
+tips:
+  - Howick Village has set opening days; check before you go.
+  - Combine with a swim at Cockle Bay or Mellons Bay.
+links:
+  - label: "Howick Historical Village: open days"
+    url: https://www.google.com/search?q=Howick+Historical+Village+opening+hours
+  - label: "Ayrlies Garden: opening & fees"
+    url: https://www.google.com/search?q=Ayrlies+Garden+Whitford+visiting

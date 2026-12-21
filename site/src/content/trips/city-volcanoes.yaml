@@ -1,0 +1,96 @@
+# City of volcanoes
+# Edit freely: the build checks every field against src/content.config.ts
+order: 5
+region: auckland
+kind: day
+title: City of volcanoes
+tagline: Craters, a garden in a quarry, and the walk across the narrowest part of the country.
+blurb: "Auckland sits on more than 50 volcanoes. This day strings together the best of them: Eden Garden in an old quarry, the crater of Maungawhau, a slice of the Coast to Coast Walkway, the near-perfect cone of Maungarei, and Māngere Mountain on the Te Araroa trail, ending at the ancient stone gardens of Ōtuataua."
+hero: Mount_Eden.jpg
+gallery:
+  - Auckland,_the_domain,_veduta_verso_la_sky_tower.jpg
+  - Mount_Eden_from_Maungawhau_(Mount_Eden).jpg
+  - MtWellington.1.jpg
+  - Mangere_Mt_2009.jpg
+  - Ōtuataua_volcano_Auckland_New_Zealand.jpg
+  - Maungakiekie_One_Tree_Hill_in_2008_02_(cropped).jpg
+  - Maungarei_aerial_from_NW.jpg
+  - Mangere_Mountain_Seen_From_North.jpg
+  - Mangere_Mountain_Central_Crater_Cone_I.jpg
+  - Waterfall_and_pond,_Eden_Garden.jpg
+  - Wilkies_Lookout,_Eden_Garden.jpg
+  - Atwell_Esplanade,_Eden_Garden.jpg
+legs:
+  - [1584, 26077]
+  - [263, 1777]
+  - [528, 4911]
+  - [728, 7615]
+  - [1082, 11939]
+  - [1029, 8521]
+best: Any clear day. Early morning for quiet summits.
+stops:
+  - name: Eden Garden
+    img: Waterfall_and_pond,_Eden_Garden.jpg
+    approx: true
+    ll: [-36.879, 174.769]
+    type: garden
+    walk: 1 hr
+    note: A volunteer-built garden in an old quarry on Maungawhau's slope.
+  - name: Maungawhau / Mt Eden
+    img: Mount_Eden_from_Maungawhau_(Mount_Eden).jpg
+    ll: [-36.877, 174.764]
+    type: view
+    walk: 20 min up
+    note: A 50 m deep crater. Walk around it, never into it.
+  - name: Coast to Coast Walkway
+    img: Auckland,_the_domain,_veduta_verso_la_sky_tower.jpg
+    ll: [-36.9003, 174.783]
+    type: walk
+    walk: 16 km end to end · or any slice
+    note: Harbour to harbour via Maungawhau and Maungakiekie (One Tree Hill).
+  - name: Maungarei / Mt Wellington
+    img: Maungarei_aerial_from_NW.jpg
+    ll: [-36.893, 174.844]
+    type: view
+    walk: 30–45 min
+    note: One of the youngest and best-preserved cones in the field.
+  - name: Māngere Mountain (Te Araroa)
+    img: Mangere_Mountain_Seen_From_North.jpg
+    ll: [-36.9496, 174.7831]
+    type: culture
+    walk: 45 min
+    note: A great pā site. Te Araroa, the 3,000 km national trail, crosses here.
+  - name: Ōtuataua Stonefields
+    img: Ōtuataua_volcano_Auckland_New_Zealand.jpg
+    ll: [-36.9861, 174.7542]
+    type: culture
+    walk: 1 hr
+    note: Stone walls and mounds from centuries of Māori gardening.
+lookFor:
+  - k: Geology
+    t: A living volcanic field
+    img: Mangere_Mountain_Central_Crater_Cone_I.jpg
+    d: The Auckland field has had around 53 eruptions. The youngest, Rangitoto, rose about 600 years ago, and the field is considered dormant, not extinct.
+    more: The Auckland Volcanic Field sits over a 'hot spot' of molten rock about 100 km down. Each eruption has come from a new vent, so the next one could happen almost anywhere in the field. Scientists monitor it continuously and expect warning signs days to weeks before any eruption.
+  - k: Culture
+    t: Tūpuna Maunga
+    img: Maungakiekie_One_Tree_Hill_in_2008_02_(cropped).jpg
+    d: The cones are ancestral mountains, co-governed with iwi. Most summits are now car-free and the craters are tapu.
+    more: In 2014 ownership of 14 maunga was returned to the Ngā Mana Whenua o Tāmaki Makaurau collective, which co-governs them with Auckland Council through the Tūpuna Maunga Authority. Restoring native planting and removing cars from summits are part of that work.
+  - k: Story
+    t: Terraced pā
+    img: Maungarei_aerial_from_NW.jpg
+    d: Look for the stepped terraces on every cone. They were fortified villages and gardens holding thousands of people.
+    more: Before Europeans arrived, the cones were some of the largest fortified settlements in Polynesia. The terraces held houses and food stores, and the fertile volcanic soil around them grew kūmara on a large scale. Ōtuataua's stone walls are among the best-preserved remains of that gardening.
+  - k: Tip
+    t: Go by bus or bike
+    img: Mount_Eden.jpg
+    d: Summit roads are closed to cars; parking is at the base.
+    more: Maungawhau, Maungakiekie and Māngere Mountain are all near train stations or frequent bus routes. Combining the Coast to Coast Walkway with public transport makes a good one-way walk.
+heads: []
+tips:
+  - "Do it as two half days if you like: central cones, then south."
+  - "Bring a jacket: summits are windy."
+links:
+  - label: Tūpuna Maunga Authority
+    url: https://www.maunga.nz

@@ -1,0 +1,145 @@
+# Matakana coast & Tāwharanui
+# Edit freely: the build checks every field against src/content.config.ts
+order: 10
+region: north
+kind: day
+title: Matakana coast & Tāwharanui
+tagline: Giant kauri, a bird sanctuary on a white-sand peninsula, and the country's first marine reserve.
+blurb: "Meet two ancient kauri at Parry Kauri Park, graze Matakana village, then spend the heart of the day at Tāwharanui: a white-sand peninsula where a predator-proof fence lets rare birds live among the farm paddocks and the sea beyond is a marine reserve. Finish with the short Ti Point walkway and snorkelling with big snapper at Goat Island. Optional extras: the Brick Bay sculpture trail, Scandrett's farm park, Omaha's surf beach and wild Pakiri Beach."
+hero: Tawharanui.jpg
+gallery:
+  - Cabbage_trees_in_front_of_Anchor_Bay,_Tawharanui_Peninsula.jpg
+  - Boardwalk_through_nikau_forest_on_Tawharanui_Peninsula.jpg
+  - Kawau_Island_from_Tawharanui_Peninsula.jpg
+  - Saddleback_looking_down_from_a_branch_(Tawharanui_Open_Sanctuary).jpg
+  - Brown_teal_standing_on_branch_with_bill_tucked_into_back_(Tawharanui_Open_Sanctuary).jpg
+  - North_Island_Robin_standing_on_wood_(Tawharanui_Open_Sanctuary).jpg
+  - Kaka_sitting_on_branch_(Tawharanui_Open_Sanctuary).jpg
+  - Kereru_perched_on_a_branch_(Tawharanui_Open_Sanctuary).jpg
+  - Goat_Island_-_panoramio.jpg
+  - Pakiri_Beach_in_2013_02.jpg
+  - Pakiri_Beach.jpg
+  - Ti_Point_(7340765852).jpg
+  - Omaha_Beach_vista.jpg
+  - Warkworth_Museum_-_entrance.jpg
+  - Goat_Island_(Leigh,_New_Zealand)_banner_Glass_bottomed_boat_at_Goat_Island.JPG
+  - Goat-Island.jpg
+  - Goat_Island_Marine_Reserve.JPG
+  - Matakana_Markets.jpg
+  - Matakana_Wharf.jpg
+  - The_bridge_and_falls,_Matakana_(20660025603).jpg
+  - Windswept_Omaha_Beach.jpg
+  - McKinney_Kauri.jpg
+  - Parry_Kauri_Park_-_Nikau.jpg
+legs:
+  - [2577, 45216]
+  - [927, 12070]
+  - [1226, 15651]
+  - [1774, 24227]
+  - [817, 8489]
+best: A calm, sunny day for Anchor Bay and Goat Island snorkelling; Saturday morning for the Matakana farmers' market.
+stops:
+  - name: Parry Kauri Park
+    img: Parry_Kauri_Park_-_Nikau.jpg
+    ll: [-36.4162, 174.6692]
+    type: walk
+    walk: 20 min
+    note: Boardwalk to the McKinney kauri, estimated at 800 years old.
+  - side: true
+    approx: true
+    name: Brick Bay Sculpture Trail
+    ll: [-36.408, 174.713]
+    type: culture
+    walk: 2 km · about 1 hr
+    note: A 2 km trail through bush and pasture past 50-plus contemporary New Zealand sculptures, with lunch at The Glass House after. Adult entry about $18, no booking needed; open daily from 10am.
+  - side: true
+    name: Scandrett Bay loop
+    ll: [-36.443, 174.774]
+    type: walk
+    walk: 1–1.5 hr loop
+    note: "Scandrett Regional Park: farmland, pā site and a historic homestead."
+  - name: Matakana village
+    img: Matakana_Markets.jpg
+    ll: [-36.351, 174.718]
+    type: food
+    walk: ""
+    note: Market, cafés, cinema with a fun roof.
+  - name: Tāwharanui Regional Park
+    img: Cabbage_trees_in_front_of_Anchor_Bay,_Tawharanui_Peninsula.jpg
+    ll: [-36.3698, 174.8462]
+    type: beach
+    walk: Beach + walks 20 min–3 hr
+    note: "White-sand Anchor Bay for swimming, surf and snorkelling, the 20-min Mangatawhiri wetland walk, a nīkau boardwalk and longer loops over the farm ridges. No dogs, no fishing and no shop: bring food and water."
+  - side: true
+    name: Omaha Beach
+    img: Omaha_Beach_vista.jpg
+    ll: [-36.333, 174.776]
+    type: beach
+    walk: Swim & surf
+    note: Long, patrolled surf beach in summer.
+  - name: Ti Point walkway
+    img: Ti_Point_(7340765852).jpg
+    ll: [-36.3172, 174.79]
+    type: walk
+    walk: 45 min return
+    note: Bush and coastal path at the mouth of Whangateau Harbour.
+  - name: Goat Island marine reserve
+    img: Goat_Island_Marine_Reserve.JPG
+    ll: [-36.2652, 174.7979]
+    type: beach
+    walk: Snorkel
+    note: New Zealand's first marine reserve (1975). Snapper swim right up to you.
+  - side: true
+    name: Pakiri Beach
+    img: Pakiri_Beach_in_2013_02.jpg
+    ll: [-36.2492, 174.7338]
+    type: beach
+    walk: Beach walk
+    note: Over 9 km of empty white sand and dunes, about 9 km past Leigh. Patrolled in summer; watch for gannets diving offshore.
+lookFor:
+  - k: Nature
+    t: What protection does
+    img: Goat_Island_Marine_Reserve.JPG
+    d: After 50 years of no-take protection, Goat Island's snapper and crayfish are bigger and far more numerous than outside the reserve. It's a living experiment.
+    more: Before the reserve, the reef was heavily fished and kina (sea urchins) had grazed the kelp forest down to bare rock. With predators like snapper and crayfish protected, kina numbers fell and the kelp came back. Scientists from the University of Auckland's Leigh Marine Laboratory next door have studied this recovery for decades.
+  - k: Nature
+    t: An open sanctuary
+    img: Saddleback_looking_down_from_a_branch_(Tawharanui_Open_Sanctuary).jpg
+    d: A 2.5 km pest-proof fence across the Tāwharanui peninsula keeps predators out, so threatened birds live alongside sheep, cattle and beachgoers.
+    more: "Built in 2004, the fence made Tāwharanui New Zealand's first integrated open sanctuary, where farming, recreation and conservation share the same 588 ha. Volunteers from the Tāwharanui Open Sanctuary Society work with Auckland Council on planting, monitoring and pest control. Look and listen for tīeke (saddleback), pāteke (brown teal), North Island robins, kākā and kererū. You can help: check your car and bags for stowaway rodents before you drive in."
+  - k: Story
+    t: Kiekie and an anchor
+    img: Kawau_Island_from_Tawharanui_Peninsula.jpg
+    d: Tāwharanui means the abundant edible bracts of the kiekie vine. Anchor Bay is named after the anchor of the Phoenix, wrecked here in 1879.
+    more: "Ngāti Tahuhu and Kawerau peoples lived on the peninsula until the 1870s, and two pā sites lie within the park: on the headlands above Jones Bay and at Anchor Bay. This coast is a ship trap, with nine vessels wrecked between 1871 and 1978. The sea along the northern shore became a marine park in 1981 and a full 394 ha marine reserve in 2011, so the snorkelling off Anchor Bay is protected too."
+  - k: Nature
+    t: Kauri
+    img: McKinney_Kauri.jpg
+    d: Kauri can live for well over 1,000 years. The bark flakes off in plates to shed mosses and climbers.
+    more: Kauri once covered much of upper New Zealand and were logged heavily in the 1800s for spars, ships and houses. Parry Kauri Park preserves two survivors. Their size gives a sense of what the original forest must have looked like.
+  - k: Culture
+    t: Ngāti Manuhiri
+    img: Ti_Point_(7340765852).jpg
+    d: Mana whenua of this coast, with pā sites on many of these headlands.
+    more: Ngāti Manuhiri hold mana whenua over the coast from Te Ārai to Mahurangi, including Goat Island. They were part of establishing the marine reserve, and their kaitiakitanga (guardianship) continues there.
+  - k: Tip
+    t: Snorkel hire
+    img: Goat_Island_(Leigh,_New_Zealand)_banner_Glass_bottomed_boat_at_Goat_Island.JPG
+    d: Gear hire and glass-bottom boat trips run at Goat Island in summer.
+    more: Visibility is best on calm days after a few dry ones. The sheltered side of the channel facing the island is the easiest entry for beginners, and fish come right up to you within metres of the beach.
+heads: []
+tips:
+  - "Tāwharanui: no dogs, and no fishing anywhere along the reserve coast."
+  - "Tāwharanui has no shop or café: pack lunch and water."
+  - The Tāwharanui West End Track can be muddy and crosses a few fences; the beach section of the yellow-marked loop needs low tide.
+  - Don't feed the fish at Goat Island.
+  - Weekend traffic on SH1 north can be heavy after 9am; use the toll road.
+links:
+  - label: Tāwharanui Marine Reserve (DOC)
+    url: https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tawharanui-marine-reserve/
+  - label: Tāwharanui West End Track (Auckland Council)
+    url: https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/aklpaths/path-detail/299.html
+  - label: Brick Bay Sculpture Trail
+    url: https://www.brickbay.co.nz/pages/sculpture-trail
+  - label: Goat Island conditions & snorkel hire
+    url: https://www.google.com/search?q=Goat+Island+marine+reserve+snorkel+hire

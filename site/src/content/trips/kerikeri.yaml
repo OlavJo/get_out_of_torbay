@@ -1,0 +1,80 @@
+# Kerikeri & Waitangi
+# Edit freely: the build checks every field against src/content.config.ts
+order: 14
+region: north
+kind: overnight
+title: Kerikeri & Waitangi
+tagline: Rainbow Falls, the oldest buildings in the country, and where the nation began.
+blurb: A two-day dip into Northland history and water. Waitangi Treaty Grounds, the horseshoe Haruru Falls, the 1830s Stone Store at Kerikeri Basin, and the riverside track to Waianiwaniwa / Rainbow Falls.
+hero: Rainbow_Falls_(Waianiwaniwa).jpg
+gallery:
+  - Stone_Store_and_Kemp_House.jpg
+  - Haruru_falls.jpg
+  - Te_whare_runanga.jpg
+  - RainbowFalls_Kerikeri_Dec2011.jpg
+  - Rainbow_Falls_Kerikeri.jpg
+  - 00_0592_KeriKeri,_NZ_-_Stone_Store.jpg
+  - Kemp_House,_Kerikeri,_Bay_of_Islands,_New_Zealand.jpg
+  - Haruru_Falls3.JPG
+  - 00_1563_Waitangi_Treaty_Grounds,_National_Reserve_(NZ).jpg
+  - 00_0569_Māori_meeting_house_(Marae)_-_Waitangi_(NZ).jpg
+  - Waitangi_Grounds_(Treaty_House_&_Flagstaff)_(16045248795).jpg
+legs:
+  - [11241, 215297]
+  - [421, 5922]
+  - [1389, 21753]
+  - [383, 4377]
+best: Overnight in Kerikeri or Paihia. Allow half a day for Waitangi.
+stops:
+  - name: Waitangi Treaty Grounds
+    img: Waitangi_Grounds_(Treaty_House_&_Flagstaff)_(16045248795).jpg
+    ll: [-35.2661, 174.08]
+    type: culture
+    walk: 2–3 hr
+    note: The treaty house, carved meeting house and the great waka.
+  - name: Haruru Falls
+    img: Haruru_falls.jpg
+    ll: [-35.2783, 174.0513]
+    type: falls
+    walk: 5 min (or 2 hr walk from Waitangi)
+    note: A broad horseshoe waterfall.
+  - name: Stone Store & Kemp House
+    img: Stone_Store_and_Kemp_House.jpg
+    ll: [-35.2179, 173.9627]
+    type: culture
+    walk: 30 min
+    note: Kemp House (1822) and the Stone Store (1836).
+  - name: Waianiwaniwa / Rainbow Falls
+    img: Rainbow_Falls_(Waianiwaniwa).jpg
+    ll: [-35.2142, 173.9421]
+    type: falls
+    walk: 1–2 hr from the Basin, or 5 min from the car park
+    note: A 27 m fall; on sunny afternoons the spray throws a rainbow.
+lookFor:
+  - k: Culture
+    t: Te Tiriti o Waitangi
+    img: 00_1563_Waitangi_Treaty_Grounds,_National_Reserve_(NZ).jpg
+    d: Signed here on 6 February 1840 by Māori rangatira and the British Crown. The Treaty Grounds museum is the best place in the country to understand it.
+    more: Te Tiriti o Waitangi was first signed in the grounds by more than 40 rangatira, and later around the country by around 500. The Māori and English texts differ in important ways, which is central to many conversations in New Zealand today. The museum explains this clearly.
+  - k: Story
+    t: The oldest buildings
+    img: Kemp_House,_Kerikeri,_Bay_of_Islands,_New_Zealand.jpg
+    d: Kemp House is the oldest surviving building in New Zealand; the Stone Store is the oldest stone one.
+    more: Kemp House was built by the Church Missionary Society in 1821 to 1822. The Stone Store was a mission storehouse. Together at Kerikeri Basin they're a rare glimpse of the 1820s and 1830s.
+  - k: Geology
+    t: Basalt plateau
+    img: Haruru_Falls3.JPG
+    d: Kerikeri's falls drop over hard basalt flows from Northland's young volcanic field.
+    more: The Kerikeri and Bay of Islands area has volcanic fields active within the last few million years. The hard basalt flows create ledges where rivers drop suddenly, giving waterfalls like Rainbow Falls and Haruru Falls.
+  - k: Tip
+    t: Swim spot
+    img: Rainbow_Falls_Kerikeri.jpg
+    d: The pool below Rainbow Falls is a classic summer swim.
+    more: The pool below Rainbow Falls is deep and cool. Take care on slippery rocks and stay out after heavy rain, when the river runs fast.
+heads: []
+tips:
+  - Book Waitangi entry online; locals with NZ ID may get a discount.
+  - Kerikeri has excellent food producers' markets.
+links:
+  - label: Waitangi Treaty Grounds
+    url: https://www.waitangi.org.nz

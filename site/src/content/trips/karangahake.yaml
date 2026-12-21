@@ -1,0 +1,100 @@
+# Karangahake Gorge to Waihī
+# Edit freely: the build checks every field against src/content.config.ts
+order: 15
+region: south
+kind: day
+title: Karangahake Gorge to Waihī
+tagline: Gold-rush tunnels, a heritage train and a hidden bay over the hill.
+blurb: Walk through the old mining tunnels of the Windows Walk high above the Ohinemuri River, see Owharoa Falls, ride the Goldfields heritage train from Waikino to Waihī, peer into the Martha Mine pit, and end with the bush walk over the headland to Orokawa Bay from Waihī Beach.
+hero: Mine_shaft_towards_window_on_Windows_Walk_in_the_Karangahake_Gorge.jpg
+gallery:
+  - L&P_bottle_in_Bottle_Park_in_Paeroa.jpg
+  - Owharoa2.jpg
+  - Waikino_Steam_Train_Station.jpg
+  - Waihi_Martha_Mine_2011_pano-2.JPG
+  - Waihi_Beach.jpg
+  - Small_Part_of_Karangahake_Gorge_Splendour.jpg
+  - Karangahake_Gorge_Historic_Walkway,_New_Zealand_(4).JPG
+  - Karangahake_Gorge_Historic_Walkway,_New_Zealand_(9).JPG
+  - Karangahake_Gorge_Battery_Area_Photos_01.jpg
+  - Owharoa_Falls_-_panoramio_(976).jpg
+  - Martha_Mine,_Waihi.jpg
+  - Orokawa_Bay_01.jpg
+  - Beach_at_Orokawa_Bay.jpg
+  - View_over_Orokawa_Bay.jpg
+legs:
+  - [7004, 142413]
+  - [552, 8580]
+  - [329, 4476]
+  - [67, 1333]
+  - [701, 10541]
+  - [1945, 12588]
+best: Check the train timetable first, then build the day around it.
+stops:
+  - name: Paeroa (L&P bottle)
+    img: L&P_bottle_in_Bottle_Park_in_Paeroa.jpg
+    ll: [-37.375, 175.667]
+    type: town
+    walk: ""
+    note: "Photo stop: 'World famous in New Zealand'."
+  - name: Windows Walk
+    img: Mine_shaft_towards_window_on_Windows_Walk_in_the_Karangahake_Gorge.jpg
+    ll: [-37.4237, 175.7255]
+    type: walk
+    walk: 1–1.5 hr loop · torch needed
+    note: Tunnels with 'windows' cut through to the gorge.
+  - name: Owharoa Falls
+    img: Owharoa_Falls_-_panoramio_(976).jpg
+    ll: [-37.4197, 175.7639]
+    type: falls
+    walk: 5–10 min
+    note: Cascading falls a short way off SH2.
+  - name: Waikino Station → Waihī train
+    img: Waikino_Steam_Train_Station.jpg
+    ll: [-37.417, 175.774]
+    type: ride
+    walk: 30 min each way
+    note: "Goldfields Railway: 6 km of saved line. Café at Waikino."
+  - name: Martha Mine, Waihī
+    img: Martha_Mine,_Waihi.jpg
+    ll: [-37.3859, 175.8427]
+    type: culture
+    walk: Pit-rim walkway 1 hr
+    note: A working open-pit gold mine in the middle of town.
+  - name: Orokawa Bay from Waihī Beach
+    img: Orokawa_Bay_01.jpg
+    ll: [-37.382, 175.956]
+    type: beach
+    walk: 45 min each way
+    note: Pōhutukawa-lined track to an untouched bay; William Wright Falls beyond.
+lookFor:
+  - k: Story
+    t: Gold rush
+    img: Karangahake_Gorge_Battery_Area_Photos_01.jpg
+    d: From the 1890s the gorge was one of the richest gold fields in the country. Look for the Victoria Battery ruins near Waikino where ore was crushed.
+    more: The Waihi and Karangahake goldfields used a new cyanide extraction process in the 1890s to recover gold from low-grade ore, which made large mines viable. The Victoria Battery at Waikino had 200 stamps crushing ore, one of the largest in Australasia.
+  - k: Geology
+    t: Volcanic gold
+    img: Waihi_Martha_Mine_2011_pano-2.JPG
+    d: The gold formed in quartz veins from hot fluids in ancient Coromandel volcanoes.
+    more: The Coromandel's gold formed when hot, mineral-laden fluids circulated through cracks in volcanic rock millions of years ago. Quartz veins carrying gold and silver formed in those cracks, and miners followed them deep underground.
+  - k: Culture
+    t: Ngāti Tamaterā
+    img: Small_Part_of_Karangahake_Gorge_Splendour.jpg
+    d: The Ohinemuri River and gorge sit within Hauraki iwi lands.
+    more: Hauraki iwi, including Ngāti Tamaterā, have long associations with the Ohinemuri River and gorge. Much of the goldfield was opened to mining in the 1870s through agreements that remain significant in Treaty settlements today.
+  - k: Tip
+    t: Rail trail
+    img: Karangahake_Gorge_Historic_Walkway,_New_Zealand_(4).JPG
+    d: The flat Hauraki Rail Trail runs through the gorge. Bikes can be hired at Waikino or Paeroa.
+    more: The Hauraki Rail Trail follows the old railway through the gorge, including a 1 km tunnel. It's flat and easy, and Waikino to Karangahake is a good short ride.
+heads:
+  - Goldfields Railway doesn't run every day. Check the website's 'Are the trains running?' status before you go.
+tips:
+  - Take a torch for the tunnels (phone torches work).
+  - Orokawa Bay track starts at the north end of Waihī Beach.
+links:
+  - label: Goldfields Railway
+    url: https://waihirail.co.nz
+  - label: Windows Walk track status
+    url: https://www.google.com/search?q=Karangahake+Windows+Walk+DOC

@@ -1,0 +1,77 @@
+# Tarawera Falls & Whirinaki
+# Edit freely: the build checks every field against src/content.config.ts
+order: 23
+region: stretch
+kind: stretch
+title: Tarawera Falls & Whirinaki
+tagline: A river bursting out of a cliff, and one of the great podocarp forests.
+blurb: Collect a forestry permit in Kawerau and drive in to Tarawera Falls, where the river vanishes underground and explodes out of fissures in a lava cliff. Then head deep into Whirinaki Te Pua-a-Tāne for towering rimu and tōtara, the Whirinaki waterfall and the fluted walls of the Te Whaiti-Nui-a-Toi canyon.
+hero: Tarawera_Falls_with_rainbow.jpg
+gallery:
+  - Plunket_St,_Kawerau,_March_2014.jpg
+  - Whirinaki_Forest_Iconic_Waterfall.jpg
+  - Tree_fern_understorey_in_Whirinaki_Forest.jpg
+  - Tarawera_Falls_n.jpg
+  - Tarawerafalls.jpg
+  - Whirinaki_Falls.jpg
+  - Whirinaki_River_02.jpg
+  - Whirinaki_Forest_Iconic_Waterfall_(cropped).jpg
+  - View_of_Mount_Tarawera_looking_across_Lake_Tarawera_(21094420760).jpg
+  - Multi-coloured_scoria_in_the_Tarawera_rift.jpg
+legs:
+  - [15118, 306419]
+  - [3383, 23435]
+  - [6300, 95000]
+best: Tarawera Falls road access is only on Saturdays, Sundays and public holidays.
+stops:
+  - name: Kawerau (permit pick-up)
+    img: Plunket_St,_Kawerau,_March_2014.jpg
+    ll: [-38.096, 176.699]
+    type: town
+    walk: ""
+    note: Buy the forestry access permit online or at the Kawerau i-SITE.
+  - name: Tarawera Falls
+    img: Tarawera_Falls_with_rainbow.jpg
+    ll: [-38.163, 176.52]
+    type: falls
+    walk: 20 min from car park · ~1 hr return
+    note: A 65 m fall; part of the track was re-routed after damage.
+  - name: Whirinaki canyon & waterfall
+    img: Whirinaki_Forest_Iconic_Waterfall.jpg
+    approx: true
+    ll: [-38.68, 176.7]
+    type: walk
+    walk: 2–3 hr return
+    note: Te Whaiti-Nui-a-Toi canyon and Whirinaki Falls, near Minginui. Marker position approximate.
+lookFor:
+  - k: Geology
+    t: A river through rock
+    img: Tarawera_Falls_n.jpg
+    d: Tarawera Falls pours from cracks in a lava cliff left by an eruption of Mt Tarawera around 11,000 years ago.
+    more: The Tarawera River leaves Lake Tarawera and partly disappears into the porous lava before bursting out through cracks in the cliff face. After heavy rain, extra water spills over the top, making a second fall beside the main one.
+  - k: Story
+    t: "1886"
+    img: View_of_Mount_Tarawera_looking_across_Lake_Tarawera_(21094420760).jpg
+    d: Mt Tarawera's 1886 eruption buried villages and destroyed the famed Pink and White Terraces.
+    more: On 10 June 1886 Mt Tarawera erupted along a 17 km rift, killing more than 100 people and burying villages, including Te Wairoa. The Pink and White Terraces, silica formations then famous worldwide, were destroyed. Rising from the lake, Tarawera's split summit still shows the rift.
+  - k: Culture
+    t: Ngāti Whare
+    img: Whirinaki_River_02.jpg
+    d: Whirinaki is the forest of Ngāti Whare, who lead its protection and offer guided experiences.
+    more: Ngāti Whare are the iwi of Whirinaki, based around Te Whaiti and Minginui. In the 1970s and 80s protests helped stop the logging of the remaining podocarp forest. Today the iwi lead restoration and tourism in the park.
+  - k: Nature
+    t: Dinosaur forest
+    img: Tree_fern_understorey_in_Whirinaki_Forest.jpg
+    d: Whirinaki's podocarps belong to an ancient plant lineage. Look up for kākā and listen for kererū.
+    more: Whirinaki's tall rimu, mataī, miro, tōtara and kahikatea belong to the podocarp family, whose ancestors grew in the forests of Gondwana. Walking among them gives a glimpse of what much of the North Island looked like before people arrived.
+heads:
+  - Tarawera Falls needs a forestry permit, and the road is open only on weekends and public holidays (gate shut at night; may close in high fire risk).
+  - "Beyond the 3–4 hour radius: plan as a 2–3 day trip."
+tips:
+  - Stay in Rotorua or Murupara.
+  - Minginui has very limited services; bring supplies.
+links:
+  - label: "DOC: Tarawera Falls Track"
+    url: https://www.doc.govt.nz/link/b36df1c9d96443b78feedb880864d594.aspx
+  - label: "Kawerau: Tarawera Falls permits"
+    url: https://www.kaweraudc.govt.nz/node/2179

@@ -1,0 +1,62 @@
+# Birkenhead bush & harbour
+# Edit freely: the build checks every field against src/content.config.ts
+order: 7
+region: auckland
+kind: day
+title: Birkenhead bush & harbour
+tagline: "A half day on your doorstep: Leroy's Bush, Kauri Point and the pink sugar works."
+blurb: Proof you don't have to drive far. Leroy's Bush is a deep green gully in the middle of suburbia that leads down to Little Shoal Bay, Kauri Point has the harbour views, and the Chelsea Sugar Works ponds are full of birds.
+hero: Chelsea_Sugar_Refinery.JPG
+gallery:
+  - The_Chelsea_Sugar_Refinery.jpg
+  - Chelsea_Sugar_Refinery3.JPG
+  - Kauri_Point_Birkenhead_from_Kendall_Bay_Beach.jpg
+  - Little_Shoal_Bay.jpg
+  - Little_Shoal_Bay_from_Needles_Eye_Reserve.jpg
+  - Chelsea_Sugar_Refinery,_Birkenhead,_1885.jpg
+  - Kauri_Point_Birkenhead_from_Kendall_Bay_Beach_-_closeup.jpg
+legs:
+  - [1307, 17728]
+  - [254, 1838]
+  - [313, 3004]
+best: Any time. Great for a short winter walk.
+stops:
+  - name: Leroy's Bush
+    img: Little_Shoal_Bay.jpg
+    approx: true
+    ll: [-36.8105, 174.725]
+    type: walk
+    walk: 45–60 min
+    note: Boardwalks through a regenerating gully, linked to Little Shoal Bay.
+  - name: Chelsea Sugar Works ponds
+    img: The_Chelsea_Sugar_Refinery.jpg
+    ll: [-36.818, 174.7215]
+    type: walk
+    walk: 45 min
+    note: Heritage estate with lakes and big trees.
+  - name: Kauri Point Centennial Park
+    img: Kauri_Point_Birkenhead_from_Kendall_Bay_Beach.jpg
+    ll: [-36.8255, 174.708]
+    type: view
+    walk: 1 hr
+    note: Clifftop paths and harbour views towards the city.
+lookFor:
+  - k: Story
+    t: Sugar since 1884
+    img: Chelsea_Sugar_Refinery,_Birkenhead,_1885.jpg
+    d: Chelsea refinery has been making sugar beside the harbour since 1884. The pink building is an Auckland landmark.
+    more: The Colonial Sugar Refining Company chose the site for its deep water, so raw sugar ships could unload right at the wharf. Workers' cottages built nearby helped Birkenhead grow, and the estate's ponds were reservoirs supplying the refinery.
+  - k: Nature
+    t: Urban bush
+    img: Little_Shoal_Bay_from_Needles_Eye_Reserve.jpg
+    d: Listen for tūī and kererū in the gullies.
+    more: Gullies like Leroy's Bush are remnants or regrowth of the forest that once covered the North Shore. Volunteers and the local board have restored them over many years, and they now act as stepping stones for birds moving between larger reserves.
+  - k: Tip
+    t: Coffee
+    img: Little_Shoal_Bay.jpg
+    d: Birkenhead's Highbury shops are a short walk from Leroy's Bush.
+    more: Highbury Shopping Centre has several cafés. Combine a short walk with an early coffee and you're home by mid-morning.
+heads: []
+tips:
+  - Easy to do after work in summer.
+links: []

@@ -1,0 +1,81 @@
+# Hūnua Ranges & Tawhitokino
+# Edit freely: the build checks every field against src/content.config.ts
+order: 8
+region: auckland
+kind: day
+title: Hūnua Ranges & Tawhitokino
+tagline: "Auckland's water country: a 30 m waterfall, reservoir lookouts and a secret beach."
+blurb: Start in Clevedon village, walk the Cossey–Massey loop from Hūnua Falls (or just the falls), cross the suspension bridge to the Wairoa reservoir lookout, then drive to the coast for a low-tide walk to Tawhitokino, often called Auckland's most secluded beach.
+hero: Hunua_Falls.jpg
+gallery:
+  - Mangatangi-Reservoir-Hunua-Ranges.JPG
+  - Kawakawa_Bay_Closeup.jpg
+  - Hunua_Falls_ESL1126_05.jpg
+  - Hunua_Falls_ESL1126_02.jpg
+  - Hunua_Ranges,_New_Zealand_(3).JPG
+  - Hunua_Ranges,_New_Zealand_(1).JPG
+  - Kawakawa_Bay.jpg
+  - Clevedon,_Auckland,_New_Zealand,_1_April_2011_-_Flickr_-_PhillipC.jpg
+  - NatureWalkOutsideClevedonNZ.jpg
+legs:
+  - [3570, 62079]
+  - [1547, 14980]
+  - [3109, 35215]
+best: Time it so you reach Waiti Bay about 1 hour before low tide.
+stops:
+  - name: Clevedon village
+    img: Clevedon,_Auckland,_New_Zealand,_1_April_2011_-_Flickr_-_PhillipC.jpg
+    ll: [-36.995, 175.04]
+    type: food
+    walk: ""
+    note: Sunday farmers' market and good coffee.
+  - name: Hūnua Falls & Cossey–Massey loop
+    img: Hunua_Falls.jpg
+    ll: [-37.0686, 175.0897]
+    type: falls
+    walk: Falls 15 min · loop 8 km, 3 hr
+    note: The falls are visible from the car park. The loop climbs to Cosseys Reservoir dam.
+  - name: Suspension Bridge & Wairoa loop tracks
+    img: Hunua_Ranges,_New_Zealand_(3).JPG
+    ll: [-37.076, 175.124]
+    type: walk
+    side: true
+    walk: 75–90 min loop
+    note: A swing bridge and a lookout platform over the Wairoa Reservoir.
+  - name: Tawhitokino Beach
+    img: Kawakawa_Bay.jpg
+    ll: [-36.9421, 175.2074]
+    type: beach
+    walk: 1 hr each way · low tide only
+    note: Start at Waiti Bay on Kawakawa Bay Coast Road and scramble round the rocks.
+lookFor:
+  - k: Geology
+    t: Falls over a volcano
+    img: Hunua_Falls_ESL1126_05.jpg
+    d: Hūnua Falls pours over the edge of an ancient volcanic vent, much older than the Auckland field.
+    more: The Hūnua Falls drop over the edge of a basalt plug, the hardened throat of a volcano that erupted long before the Auckland field was active. The softer rock around it wore away faster, leaving the ledge the river now pours over.
+  - k: Nature
+    t: Kōkako
+    img: Hunua_Ranges,_New_Zealand_(3).JPG
+    d: The Hūnua Ranges hold a protected population of kōkako. Listen for their slow, organ-like song early in the day.
+    more: Kōkako are blue-wattled forest birds once found throughout the North Island. In the 1990s the Hūnua population was down to a single breeding pair. Intensive predator control has brought numbers back to well over a hundred pairs, one of Auckland's conservation success stories.
+  - k: Story
+    t: Auckland's tap
+    img: Mangatangi-Reservoir-Hunua-Ranges.JPG
+    d: Four big dams in these ranges supply a large share of the city's drinking water.
+    more: The Hūnua dams (Mangatangi, Mangatāwhiri, Wairoa and Cosseys) are fed by rain falling on protected catchment forest. That's why some areas are closed to the public, and why the water needs relatively little treatment.
+  - k: Tip
+    t: Don't swim at Hūnua Falls
+    img: Hunua_Falls_ESL1126_02.jpg
+    d: The pool is deep with strong currents and has claimed lives. Swim at the beach instead.
+    more: The plunge pool looks inviting but is deep, cold and has strong undercurrents. Several people have drowned here. Enjoy the view from the track, and save swimming for Tawhitokino later in the day.
+heads:
+  - Tawhitokino is a low-tide-only walk. Check tide times and leave enough time for the return.
+tips:
+  - The Hūnua car park gets busy on weekends; go early.
+  - Toilets at the falls; none at Tawhitokino.
+links:
+  - label: Tawhitokino Beach Track
+    url: https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/path-detail.aspx?ItemId=232
+  - label: Suspension Bridge Track
+    url: https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/path-detail.aspx?ItemId=353
