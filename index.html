@@ -734,6 +734,7 @@ html,body{background:var(--bg);}
 #topnav{font-family:var(--font); position:fixed; top:14px; left:16px; z-index:40; display:flex; gap:8px; align-items:center; font-size:13px;}
 #topnav button{font:inherit; color:var(--text); background:rgba(11,16,22,.6); border:1px solid var(--line2); border-radius:999px; padding:6px 12px; cursor:pointer; backdrop-filter:blur(8px); display:inline-flex; gap:6px; align-items:center;}
 #topnav button:hover{border-color:var(--turq); color:var(--turq);}
+#topnav button.on{border-color:var(--turq); color:var(--turq); background:rgba(45,212,191,.12);}
 #topnav .where{color:var(--muted); font-family:var(--mono); font-size:12px; letter-spacing:.06em; padding-left:4px; max-width:46vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 body.on-title #topnav{opacity:0; pointer-events:none;}
 #topnav{transition:opacity .4s;}
@@ -1130,6 +1131,7 @@ body.has-fullmap .reveal .controls, body.has-fullmap #topnav{display:none !impor
 
 <div id="topnav">
   <button id="btn-map" title="Back to the overview map (M)"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg> Map</button>
+  <button id="btn-plan" title="Show the slide plan"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><path d="M10 5.5h4M6.5 8v8"/></svg> Plan</button>
   <span class="where" id="where"></span>
 </div>
 
@@ -3144,6 +3146,7 @@ window.addEventListener("keydown", e => {
   e.preventDefault(); e.stopImmediatePropagation();
 }, true);
 $("#btn-map").addEventListener("click", () => go(H.map, 0));
+$("#btn-plan").addEventListener("click", () => go(H.plan, 0));
 
 /* ---------- navigation model ----------
    → / ← : title ↔ map ↔ Close to home ↔ Up north ↔ South & east ↔ Bigger adventures ↔ credits ↔ end
@@ -3244,6 +3247,7 @@ function syncLevel(cur){
 function onSlide(){
   const cur = Reveal.getCurrentSlide();
   if (openOv) closeOv();
+  $("#btn-map").classList.toggle("on", cur.id === "map"); $("#btn-plan").classList.toggle("on", cur.id === "plan");
   if (!pendingTerms) clearHL(); else applyPending(cur);
   syncLevel(cur);
   if (H.spine) updateNavCtl();
