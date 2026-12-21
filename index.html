@@ -897,6 +897,36 @@ body.on-title #topnav{opacity:0; pointer-events:none;}
 .gal figcaption{position:absolute; inset:auto 0 0 0; padding:18px 10px 7px; font-size:12px; color:#fff; background:linear-gradient(0deg,rgba(6,10,14,.8),transparent); opacity:0; transition:opacity .3s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .gal figure:hover figcaption{opacity:1;}
 
+/* slide plan */
+.plan{flex:1 1 auto; min-height:0; overflow:auto; scrollbar-width:thin; display:flex; flex-direction:column; gap:8px; padding:4px 2px 12px;}
+.prow{display:flex; align-items:center; gap:6px; flex-wrap:nowrap; flex:none;}
+.par{color:var(--dim); font-size:15px; flex:none;}
+.pdn{color:var(--dim); font-size:15px; width:22px; text-align:center; flex:none;}
+.pn{font:inherit; font-size:13px; color:var(--text); background:rgba(255,255,255,.05); border:1px solid var(--line2); border-radius:9px; padding:6px 11px; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:7px; flex:none; transition:border-color .2s, background .2s, color .2s;}
+.pn:hover{border-color:var(--turq); background:rgba(45,212,191,.1); color:#fff;}
+.pn .ico{width:15px; height:15px;}
+.pn.sec{color:var(--c); border-color:color-mix(in srgb, var(--c) 45%, transparent);}
+.pn.sec .dot{width:8px; height:8px; border-radius:50%;}
+.pn.here{background:var(--turq); color:#05231f; border-color:var(--turq); font-weight:600; cursor:default;}
+.pn.home{border-color:rgba(212,167,44,.55); color:var(--mustard-hi);}
+.phere,.pnote{font-size:12px; color:var(--dim); margin-left:4px; white-space:nowrap;}
+.pband{flex:none; border-left:2px solid var(--c); padding:6px 0 4px 12px; margin:6px 0 2px 10px; display:flex; flex-direction:column; gap:8px;}
+.pbl{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted);}
+.ptrips{display:flex; align-items:flex-start; gap:6px;}
+.ptrips .par{margin-top:7px;}
+.pt{display:flex; flex-direction:column; gap:4px; width:116px; flex:none;}
+.pn.trip{width:100%; padding:5px 7px; gap:6px; white-space:normal; text-align:left; min-height:42px; align-items:center;}
+.pn.trip .ptt{overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-size:11.5px; line-height:1.25;}
+.pnum{width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:10px; font-weight:700; color:#06121a; flex:none;}
+.ppg{display:flex; flex-direction:column; align-items:center; gap:3px;}
+.pn.pg{padding:2px 0; width:34px; justify-content:center; border-radius:6px; color:var(--muted);}
+.pn.pg .ico{width:13px; height:13px;}
+.plegend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:var(--muted); align-items:center; justify-content:flex-end; max-width:60%;}
+.plegend kbd{font-family:var(--mono); font-size:11px; border:1px solid var(--line2); border-radius:4px; padding:0 4px; margin:0 1px;}
+.plegend i{font-style:normal; display:inline-flex; align-items:center; gap:3px; margin-left:8px;}
+.plegend .ico{width:13px; height:13px;}
+@media (max-width:900px){ .plegend{max-width:100%; justify-content:flex-start;} }
+
 /* search */
 .search{position:relative; z-index:20; max-width:640px; width:100%; flex:none;}
 .search .box{display:flex; align-items:center; gap:10px; padding:9px 14px; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid var(--line2); transition:border-color .2s, background .2s;}
@@ -2412,9 +2442,43 @@ S.push(`
       <div class="stat"><div class="n">${totalFalls}</div><div class="l">waterfalls</div></div>
       <div class="stat"><div class="n">${TRIPS.filter(t=>t.kind==="day").length}</div><div class="l">day trips</div></div>
     </div>
-    <div class="keys"><span><kbd>→</kbd> or <kbd>↓</kbd> the map</span><span><kbd>↓</kbd> from the map: all trips</span><span><kbd>→</kbd> sections &amp; trips</span><span><kbd>M</kbd> map</span><span><kbd>Esc</kbd> overview</span><span>or swipe</span></div>
+    <div class="keys"><span><kbd>↓</kbd> start the tour</span><span><kbd>→</kbd> slide plan</span><span><kbd>M</kbd> map</span><span><kbd>Esc</kbd> overview</span><span>or swipe</span></div>
   </div>
 </section>`);
+
+/* ---------- slide plan: the deck's 2-D layout, every box clickable ---------- */
+{
+  const RO = [...new Set(TRIPS.map(t => t.region))];
+  const SHORT = ["Overview","The drive","On the ground","Look out for","Before you go","Gallery"];
+  const node = (id, label, cls = "", style = "", v = 0, title = "") => `<button class="pn ${cls}" data-jump="${id}" data-v="${v}" style="${style}" title="${esc(title || label)}">${label}</button>`;
+  const A = `<span class="par">→</span>`;
+  const spine = [node("map", icon("view") + " Overview map"), ...RO.map(r => node("region-" + r, `<span class="dot" style="background:${REGIONS[r].color}"></span>${esc(REGIONS[r].label)}`, "sec", `--c:${REGIONS[r].color}`)), node("credits", "Credits"), node("end", "The end")];
+  const bands = RO.map(r => {
+    const inR = TRIPS.filter(t => t.region === r);
+    return `<div class="pband" style="--c:${REGIONS[r].color}">
+      <div class="pbl"><span class="pdn">↓</span> from ${node("region-" + r, esc(REGIONS[r].label), "sec", `--c:${REGIONS[r].color}`)} <span class="pnote">${inR.length} trip${inR.length > 1 ? "s" : ""} side by side · each trip's pages run downwards</span></div>
+      <div class="ptrips">${inR.map(t => `<div class="pt">
+        ${node(t.id, `<span class="pnum" style="background:${t.col}">${t.n}</span><span class="ptt">${esc(t.title)}</span>`, "trip", "", 0, t.title)}
+        <div class="ppg">${VIEWS.slice(1).map((vw, k) => node(t.id, icon(vw.ico), "pg", "", k + 1, `${t.n}. ${t.title} · ${vw.label}`)).join("")}</div>
+      </div>`).join(A)}</div>
+    </div>`;
+  }).join("");
+  S.push(`
+<section id="plan" data-background-gradient="radial-gradient(1000px 600px at 85% 0%, #007acc22, transparent 60%), radial-gradient(900px 600px at 0% 100%, #14b8a61c, transparent 60%)" data-background-color="#0b1016">
+  <div class="inner">
+    <div class="dhead"><div><div class="kicker">How the deck fits together</div><h2 style="font-size:clamp(1.6rem,3vw,2.6rem)">Slide plan</h2></div>
+      <div class="plegend"><span>Rows: <kbd>←</kbd><kbd>→</kbd></span><span>Columns: <kbd>↑</kbd><kbd>↓</kbd></span><span>Page order down each trip: ${VIEWS.slice(1).map(v => `<i>${icon(v.ico)} ${v.label}</i>`).join("")}</span></div></div>
+    <div class="plan" data-prevent-swipe>
+      <div class="prow">${node("start", "Get out of Torbay", "home")}${A}${node("plan", "Slide plan", "here")}<span class="phere">you are here</span></div>
+      <div class="prow"><span class="pdn">↓</span></div>
+      <div class="prow">${spine.join(A)}</div>
+      <div class="prow"><span class="pdn">↓</span>${node("all-trips", icon("image") + " All " + TRIPS.length + " trips")}<span class="pnote">all trips on one page, with search</span></div>
+      ${bands}
+    </div>
+    <div class="fine">Click any box to jump there · <kbd style="font-family:var(--mono)">←</kbd> back to the title · <kbd style="font-family:var(--mono)">↓</kbd> start the tour</div>
+  </div>
+</section>`);
+}
 
 S.push(`
 <section id="map" class="toc" data-state="toc">
@@ -2901,6 +2965,8 @@ function goTrip(id){
 }
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-goto]"); if (g) { goTrip(g.dataset.goto); return; }
+  const pj = e.target.closest("[data-jump]");
+  if (pj) { const el = document.getElementById(pj.dataset.jump); if (el && pj.dataset.jump !== "plan") go(Reveal.getIndices(el).h, +pj.dataset.v || 0); return; }
   if (e.target.closest("[data-map-link]")) { go(H.map, 0); return; }
   if (e.target.closest("[data-cards-link]")) { go(H.cards, 0); return; }
   const rl = e.target.closest("[data-region]"); if (rl) { go(H.region[rl.dataset.region], 0); return; }
@@ -3087,7 +3153,7 @@ $("#btn-map").addEventListener("click", () => go(H.map, 0));
 const H = { region:{} };
 function indexSlides(){
   const h = id => Reveal.getIndices(document.getElementById(id)).h;
-  H.start = h("start"); H.map = h("map"); H.cards = h("all-trips"); H.credits = h("credits"); H.end = h("end");
+  H.start = h("start"); H.plan = h("plan"); H.map = h("map"); H.cards = h("all-trips"); H.credits = h("credits"); H.end = h("end");
   REGION_ORDER.forEach(r => H.region[r] = h("region-" + r));
   H.trips = {}; REGION_ORDER.forEach(r => H.trips[r] = TRIPS.filter(t => t.region === r).map(t => h(t.id)));
   H.spine = [H.start, H.map, ...REGION_ORDER.map(r => H.region[r]), H.credits, H.end];
@@ -3106,10 +3172,14 @@ function where(){
   const cur = Reveal.getCurrentSlide(), idx = Reveal.getIndices();
   if (cur.dataset.trip) { const t = TRIPS.find(x => x.id === cur.dataset.trip); const list = H.trips[t.region]; return {kind:"trip", r:t.region, i:list.indexOf(idx.h), v:idx.v||0, list}; }
   if (cur.id === "all-trips") return {kind:"cards"};
+  if (cur.id === "plan") return {kind:"plan"};
   return {kind:"spine", k:H.spine.indexOf(idx.h), r: cur.id.startsWith("region-") ? cur.id.slice(7) : null};
 }
 function target(dir){
   const w = where();
+  if (w.kind === "plan") return dir === "left" ? [H.start, 0] : (dir === "down" ? [H.map, 0] : null);
+  if (w.kind === "spine" && w.k === 0) return dir === "right" ? [H.plan, 0] : (dir === "down" ? [H.map, 0] : null);
+  if (w.kind === "spine" && w.k === 1 && dir === "up") return [H.start, 0];
   if (w.kind === "cards") return dir === "up" ? [H.map, 0] : (dir === "right" ? [H.region[REGION_ORDER[0]], 0] : null);
   if (w.kind === "spine") {
     if (dir === "right") return w.k < H.spine.length - 1 ? [H.spine[w.k+1], 0] : null;
@@ -3128,7 +3198,7 @@ function updateNavCtl(){
   const w = where();
   document.querySelectorAll("#navctl [data-nav]").forEach(b => {
     const d = b.dataset.nav; b.disabled = !target(d);
-    b.classList.toggle("nudge", (d === "down" && w.kind === "spine" && (w.r || w.k === 1)) || (d === "right" && w.kind === "spine" && (w.k === 0 || w.k === 1)));
+    b.classList.toggle("nudge", (d === "down" && w.kind === "spine" && (w.r || w.k <= 1)) || (d === "right" && w.kind === "spine" && w.k === 1));
   });
 }
 // swipe
@@ -3190,7 +3260,7 @@ function onSlide(){
       setTimeout(() => maps[key].invalidateSize(), 700);
     }
   } else {
-    where.textContent = cur.id === "map" ? "overview map" : cur.id === "all-trips" ? "all trips" : (cur.id.startsWith("region-") ? REGIONS[cur.id.slice(7)].label : "");
+    where.textContent = cur.id === "map" ? "overview map" : cur.id === "all-trips" ? "all trips" : cur.id === "plan" ? "slide plan" : (cur.id.startsWith("region-") ? REGIONS[cur.id.slice(7)].label : "");
   }
   if (cur.id === "map" && tocMap) { setTimeout(() => { tocMap.invalidateSize(); if (!tocFitted) { tocFitted = true; fitTocFn(); } }, 60); setTimeout(() => tocMap.invalidateSize(), 700); }
 }
