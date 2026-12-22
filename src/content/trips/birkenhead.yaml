@@ -5,7 +5,7 @@ region: auckland
 kind: day
 title: Birkenhead bush & harbour
 tagline: "A half day on your doorstep: Leroy's Bush, Kauri Point and the pink sugar works."
-blurb: Proof you don't have to drive far. Leroy's Bush is a deep green gully in the middle of suburbia that leads down to Little Shoal Bay, Kauri Point has the harbour views, and the Chelsea Sugar Works ponds are full of birds.
+blurb: Proof you don't have to drive far. Leroy's Bush is a deep green gully in the middle of suburbia that leads down to Little Shoal Bay, Kauri Point has the harbour views, and the Chelsea Sugar Works ponds are full of birds. Finish with a film or a drink at Northcote Point.
 hero: Chelsea_Sugar_Refinery.JPG
 gallery:
   - The_Chelsea_Sugar_Refinery.jpg
@@ -17,10 +17,12 @@ legs:
   - [1307, 17728]
   - [254, 1838]
   - [313, 3004]
+  - [301, 1797]
+  - [521, 5035]
 best: Any time. Great for a short winter walk.
 stops:
   - name: Leroy's Bush
-    img: Little_Shoal_Bay.jpg
+    img: "birkenhead/08 Boardwalk, Leroy’s Bush.jpg"
     approx: true
     ll: [-36.8105, 174.725]
     type: walk
@@ -33,12 +35,29 @@ stops:
     walk: 45 min
     note: Heritage estate with lakes and big trees.
   - name: Kauri Point Centennial Park
-    img: Kauri_Point_Birkenhead_from_Kendall_Bay_Beach.jpg
+    img: "birkenhead/19 Harbour panorama from Kauri Point.jpg"
     ll: [-36.8255, 174.708]
     type: view
     walk: 1 hr
     note: Clifftop paths and harbour views towards the city.
+  - name: Kauri Point Domain
+    img: "birkenhead/22 Pōhutukawa at Fitzpatrick Bay.jpg"
+    ll: [-36.8136, 174.7011]
+    type: walk
+    walk: Bush tracks to the bay
+    note: Pine and fern tracks lead down to Fitzpatrick Bay, a sandy cove with a grassy picnic spot. Swim at high tide, or explore the sandstone shore at low tide. No toilets.
+  - name: Northcote Point
+    img: "birkenhead/30 The Bridgeway cinema.jpg"
+    ll: [-36.8180, 174.7453]
+    type: culture
+    walk: Heritage walk about 1 hr
+    note: Old villas and city views beside the Harbour Bridge. Catch an arthouse film at the Bridgeway Cinema, or stop at the historic Northcote Tavern down the road.
 lookFor:
+  - k: Story
+    t: A picture house and a pub
+    img: "birkenhead/30 The Bridgeway cinema.jpg"
+    d: The Bridgeway opened in 1927 as the Onewa Picture Drome. The Northcote Tavern dates from the 1880s, and there has been a hotel here since 1859.
+    more: The cinema went by the Palais and then King's Theatre before the Harbour Bridge, opened in 1959, gave it its present name. The first hotel stood across King Street from today's tavern. Both looked after a busy ferry point until the bridge and motorway turned it into a quiet backwater.
   - k: Story
     t: Sugar since 1884
     img: Chelsea_Sugar_Refinery,_Birkenhead,_1885.jpg
@@ -57,4 +76,9 @@ lookFor:
 heads: []
 tips:
   - Easy to do after work in summer.
-links: []
+  - Clean your shoes at the kauri dieback stations on the way in and out of the bush.
+links:
+  - label: "Auckland Council: Kauri Point Domain"
+    url: https://aucklandcouncil.govt.nz/en/parks-recreation/find-park-beach/park-detail/2345.html
+  - label: "Auckland Council: Northcote Point heritage walk"
+    url: https://aucklandcouncil.govt.nz/en/arts-culture-heritage/heritage-walks-places/northcote-point-heritage-walk.html
