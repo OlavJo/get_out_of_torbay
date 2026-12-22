@@ -1,8 +1,10 @@
-# Get out of Torbay (Astro version)
+# Get out of Torbay
 
 North Island day trips and weekends from Torbay, as a small static website: one page per trip, an overview map, search, and offline saving for places with no signal.
 
 Built with [Astro](https://astro.build), [Leaflet](https://leafletjs.com) and [Pagefind](https://pagefind.app). It's hosted on Cloudflare Workers as static files, with no server code.
+
+Live at https://get-out-of-torbay-astro.olav-jordens.workers.dev/. The project began as a reveal.js slide deck, which is kept in `archive/reveal-slides/`.
 
 ## Day to day
 
@@ -17,8 +19,6 @@ Built with [Astro](https://astro.build), [Leaflet](https://leafletjs.com) and [P
 The build checks every trip against `src/content.config.ts`. A missing field, a misspelt region, a coordinate outside New Zealand, or a `legs` list that doesn't match the stops stops the build, and the live site keeps the previous version.
 
 ### Trip fields
-
-Same as the old `trips.js`:
 
 - `order`, `region` (a key from `site.json`), `kind` (`day` / `overnight` / `stretch`)
 - `title`, `tagline`, `blurb`, `best`
@@ -54,13 +54,16 @@ src/
   scripts/trip.ts          section highlighting, share, save-for-offline
   styles/global.css        all styling
 public/sw.js               service worker for offline use
+archive/reveal-slides/     the original slide deck, no longer updated
+index.html, .nojekyll      forward the old GitHub Pages address to the site
 ```
 
 ## Deploying on Cloudflare
 
-This folder is deployed as its own Worker (`get-out-of-torbay`, see `wrangler.jsonc`) via Workers Builds:
+The site is deployed as the Worker `get-out-of-torbay-astro` (see `wrangler.jsonc`) via Workers Builds:
 
-- Root directory: `site`
+- Production branch: `main`
+- Root directory: `/`
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 
