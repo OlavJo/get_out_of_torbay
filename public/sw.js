@@ -55,7 +55,7 @@ self.addEventListener('message', e => {
   const port = e.ports[0], urls = [...new Set(e.data.urls)];
   let done = 0, failed = 0;
   e.waitUntil((async () => {
-    const pages = await caches.open(PAGES), media = await caches.open(MEDIA);
+    const pages = await caches.open(PAGES), assets = await caches.open(ASSETS), media = await caches.open(MEDIA);
     const queue = [...urls];
     const worker = async () => {
       while (queue.length) {
@@ -64,7 +64,7 @@ self.addEventListener('message', e => {
           const same = url.startsWith('/');
           const res = await fetch(url, same ? {} : { mode: 'no-cors' });
           if (!res.ok && res.type !== 'opaque') throw 0;
-          await (same ? pages : media).put(url, res);
+          await (!same ? media : url.startsWith('/_astro/') ? assets : pages).put(url, res);
         } catch { failed++; }
         done++; port.postMessage({ done, total: urls.length, failed });
       }

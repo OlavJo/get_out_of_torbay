@@ -22,11 +22,21 @@ The build checks every trip against `src/content.config.ts`. A missing field, a 
 
 - `order`, `region` (a key from `site.json`), `kind` (`day` / `overnight` / `stretch`)
 - `title`, `tagline`, `blurb`, `best`
-- `hero`, `gallery`: Wikimedia Commons file names, or full `https://` image URLs
+- `hero`, `gallery`: Wikimedia Commons file names, full `https://` image URLs, or your own photos (below)
 - `legs`: `[seconds, metres]` for each driving leg: Torbay to stop 1, stop 1 to stop 2, and so on (side trips excluded)
 - `stops`: `name`, `ll: [lat, lng]`, `type`, plus optional `img`, `walk`, `note`, `approx`, `side`
 - `lookFor`: `k` (Culture / Geology / Nature / Story / Tip), `t`, `d`, optional `img` and `more`
 - `heads` (warnings), `tips`, `links` (`label`, `url`)
+
+## Your own photos
+
+Put JPEGs in `src/photos/<trip>/`, for example `src/photos/birkenhead/03 Fitzpatrick Bay.jpg`.
+
+- They appear first in that trip's gallery, in number order, ahead of the public photos listed under `gallery`.
+- The caption is the file name without the number.
+- To use one as a `hero`, a stop's `img` or a card's `img`, write its path from `src/photos`: `birkenhead/03 Fitzpatrick Bay.jpg`.
+- This repo is public, so remove location data **before** committing. The build strips it from the site's copies, not from the originals here.
+- HEIC files stop the build. Save them as JPEG first.
 
 ## Optional: real road routes at build time
 

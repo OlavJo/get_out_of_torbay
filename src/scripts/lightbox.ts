@@ -9,7 +9,7 @@ export function initLightbox() {
   let list: Pic[] = [], k = 0;
   const show = () => {
     const p = list[k];
-    img.src = p.src; img.alt = p.cap; cap.textContent = p.cap; pos.textContent = `${k + 1} / ${list.length}`; link.href = p.credit;
+    img.src = p.src; img.alt = p.cap; cap.textContent = p.cap; pos.textContent = `${k + 1} / ${list.length}`; link.href = p.credit || '#'; link.parentElement!.hidden = !p.credit;
     // warm the neighbours
     [k - 1, k + 1].forEach(i => { const q = list[(i + list.length) % list.length]; if (q) new Image().src = q.src; });
   };
@@ -22,7 +22,7 @@ export function initLightbox() {
     list = [];
     document.querySelectorAll<HTMLElement>(`[data-lb="${el.dataset.lb}"]`).forEach(b => {
       if (seen.has(b.dataset.src!)) return; seen.add(b.dataset.src!);
-      list.push({ src: b.dataset.src!, cap: b.dataset.cap || '', credit: b.dataset.credit || '#' });
+      list.push({ src: b.dataset.src!, cap: b.dataset.cap || '', credit: b.dataset.credit || '' });
     });
     k = Math.max(0, list.findIndex(p => p.src === el.dataset.src));
     show(); dlg.showModal();

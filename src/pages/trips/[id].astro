@@ -51,7 +51,7 @@ const first = t.route[0];
           {t.totSec != null && <span><Icon name="clock" /> {fmtDur(t.totSec)} driving in total</span>}
         </div>
       </div>
-      <span class="credit-line"><a href={credit(t.hero).href} target="_blank" rel="noopener" data-pagefind-ignore>Photo: Wikimedia Commons</a></span>
+      {credit(t.hero).href && <span class="credit-line"><a href={credit(t.hero).href} target="_blank" rel="noopener" data-pagefind-ignore>Photo: Wikimedia Commons</a></span>}
     </section>
 
     <nav class="toc" aria-label="On this page" data-pagefind-ignore>
