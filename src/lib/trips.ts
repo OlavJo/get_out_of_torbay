@@ -59,7 +59,10 @@ export function credit(ref: string) {
   const c = COMMONS[ref];
   return { who: c ? `${c.author}, ${c.licence}` : 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ref) };
 }
+// where the Commons file name is misleading
+const TITLES: Record<string, string> = { 'Waitomo_Cave_Entrance_n.jpg': 'Ruakuri Cave entrance' };
 export function caption(f: string) {
+  if (TITLES[f]) return TITLES[f];
   if (isUrl(f)) return '';
   if (isOwn(f)) return ownCaption(f);
   let c = decodeURIComponent(f).replace(/\.[a-z]{3,4}$/i, '').replace(/_/g, ' ');
