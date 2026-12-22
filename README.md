@@ -1,0 +1,69 @@
+# Get out of Torbay
+
+North Island day trips and weekends from Torbay, as a small static website: one page per trip, an overview map, search, and offline saving for places with no signal.
+
+Built with [Astro](https://astro.build), [Leaflet](https://leafletjs.com) and [Pagefind](https://pagefind.app). It's hosted on Cloudflare Workers as static files, with no server code.
+
+Live at https://get-out-of-torbay-astro.olav-jordens.workers.dev/. The project began as a reveal.js slide deck, which is kept in `archive/reveal-slides/`.
+
+## Day to day
+
+| Task | How |
+|---|---|
+| Change a trip | Edit `src/content/trips/<trip>.yaml` and push. Cloudflare rebuilds in about a minute. |
+| Add a trip | Copy any YAML file, rename it (the file name becomes the URL), and set `order` to place it in the list. |
+| Remove a trip | Delete its YAML file. |
+| Change regions or home | `src/data/site.json` |
+| Preview locally | `npm install`, then `npm run dev` and open http://localhost:4321 (search only works after `npm run build`, with `npm run preview`) |
+
+The build checks every trip against `src/content.config.ts`. A missing field, a misspelt region, a coordinate outside New Zealand, or a `legs` list that doesn't match the stops stops the build, and the live site keeps the previous version.
+
+### Trip fields
+
+- `order`, `region` (a key from `site.json`), `kind` (`day` / `overnight` / `stretch`)
+- `title`, `tagline`, `blurb`, `best`
+- `hero`, `gallery`: Wikimedia Commons file names, or full `https://` image URLs
+- `legs`: `[seconds, metres]` for each driving leg: Torbay to stop 1, stop 1 to stop 2, and so on (side trips excluded)
+- `stops`: `name`, `ll: [lat, lng]`, `type`, plus optional `img`, `walk`, `note`, `approx`, `side`
+- `lookFor`: `k` (Culture / Geology / Nature / Story / Tip), `t`, `d`, optional `img` and `more`
+- `heads` (warnings), `tips`, `links` (`label`, `url`)
+
+## Optional: real road routes at build time
+
+By default each visitor's phone asks the free OSRM server for the road route and caches it. To bake the routes into the site instead (faster, and works offline from the first visit):
+
+```bash
+npm run routes      # writes src/data/routes.json, about 30 seconds
+git add src/data/routes.json && git commit -m "Update routes" && git push
+```
+
+Run it again after changing a trip's stops.
+
+## How it's put together
+
+```
+src/
+  content/trips/*.yaml     the trips (the only files you normally edit)
+  content.config.ts        schema the trips are checked against
+  data/site.json           home location and regions
+  pages/index.astro        home: hero, overview map, trip list with filters
+  pages/trips/[id].astro   one page per trip
+  scripts/maps.ts          Leaflet maps (load only when scrolled into view)
+  scripts/search.ts        Pagefind search dialog ( / opens it )
+  scripts/lightbox.ts      photo viewer with swipe
+  scripts/trip.ts          section highlighting, share, save-for-offline
+  styles/global.css        all styling
+public/sw.js               service worker for offline use
+archive/reveal-slides/     the original slide deck, no longer updated
+```
+
+## Deploying on Cloudflare
+
+The site is deployed as the Worker `get-out-of-torbay-astro` (see `wrangler.jsonc`) via Workers Builds:
+
+- Production branch: `main`
+- Root directory: `/`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Photos are © their authors on Wikimedia Commons (credits link from every photo). Map tiles © Esri, OpenStreetMap contributors and OpenTopoMap. Routes from OSRM.

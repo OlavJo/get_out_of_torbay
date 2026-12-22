@@ -1,0 +1,92 @@
+# Taupō & Tongariro
+# Edit freely: the build checks every field against src/content.config.ts
+order: 22
+region: stretch
+kind: stretch
+title: Taupō & Tongariro
+tagline: Huka's thundering blue, steaming craters and Gollum's Pool on Ruapehu.
+blurb: "A two to three day trip. Watch the Waikato River squeeze through Huka Falls, camp or swim at Hipapatua / Reids Farm, walk the steaming Craters of the Moon, then climb onto the volcanic plateau: Tawhai Falls (Gollum's Pool) and the lava cliffs of Meads Wall, where Mordor was filmed."
+hero: Tawhai_Falls,_Jan_2014.jpg
+gallery:
+  - Huka_Falls.jpg
+  - Craters_of_the_Moon,_Taupo_-_panoramio.jpg
+  - Ruapehu_4.jpg
+  - Whakapapa_Village.jpg
+  - Huka_Falls_20240913.jpg
+  - Huka_Falls_-_Waikato_River.jpg
+  - Craters_of_The_Moon_NZ.jpg
+  - Tawhai_Falls_from_above,_Jan_2014.jpg
+  - Gollum's_pool.jpg
+  - Tawhai_falls_plunge_pool_May_2024.jpg
+  - Lake_Taupo_06.jpg
+  - Lake_Taupō.jpg
+  - Northern_slope_of_Mount_Ruapehu_18.jpg
+legs:
+  - [13242, 289589]
+  - [277, 2352]
+  - [437, 3989]
+  - [5242, 97255]
+  - [610, 9439]
+best: Summer for the mountain. Check road and volcanic alert status for Ruapehu.
+stops:
+  - name: Huka Falls
+    img: Huka_Falls_-_Waikato_River.jpg
+    ll: [-38.648, 176.09]
+    type: falls
+    walk: Huka Falls walk 1–2 hr
+    note: The Waikato River forced through a narrow rock chute.
+  - name: Craters of the Moon
+    img: Craters_of_the_Moon,_Taupo_-_panoramio.jpg
+    ll: [-38.6443, 176.0714]
+    type: hot
+    walk: 45 min boardwalk · fee
+    note: A geothermal field that appeared in the 1950s.
+  - name: Hipapatua / Reids Farm
+    img: Huka_Falls.jpg
+    approx: true
+    ll: [-38.66, 176.082]
+    type: beach
+    walk: Riverside
+    note: Free riverside camping and swimming near Huka Falls.
+  - name: Tawhai Falls (Gollum's Pool)
+    img: Tawhai_Falls,_Jan_2014.jpg
+    ll: [-39.173, 175.5148]
+    type: falls
+    walk: 20 min return
+    note: Falls over an ancient lava flow.
+  - name: Meads Wall
+    img: Northern_slope_of_Mount_Ruapehu_18.jpg
+    approx: true
+    ll: [-39.229, 175.547]
+    type: view
+    walk: Short scramble at the top of Bruce Road
+    note: Lava cliffs used as Mordor in The Lord of the Rings.
+lookFor:
+  - k: Geology
+    t: A supervolcano lake
+    img: Lake_Taupō.jpg
+    d: Lake Taupō fills a caldera. The eruption around 1,800 years ago was one of the most violent on Earth in the last 5,000 years.
+    more: Lake Taupō fills a caldera formed by enormous eruptions, the biggest about 25,500 years ago. The eruption around 232 CE sent pyroclastic flows across the central North Island. The volcano is still active and closely monitored.
+  - k: Culture
+    t: A gifted park
+    img: Northern_slope_of_Mount_Ruapehu_18.jpg
+    d: Tongariro is New Zealand's first national park, gifted in 1887 by Ngāti Tūwharetoa paramount chief Te Heuheu Tūkino IV. It's a dual World Heritage site.
+    more: Te Heuheu Tūkino IV gifted the summits of Tongariro, Ngāuruhoe and Ruapehu to the Crown in 1887 to protect them from being sold off. UNESCO recognised the park for both its natural and its Māori cultural values.
+  - k: Story
+    t: Middle-earth
+    img: Gollum's_pool.jpg
+    d: Tawhai Falls was Gollum's pool; Meads Wall became the slopes of Mordor in the film trilogy.
+    more: Peter Jackson's crews used the volcanic landscapes around Ruapehu for Mordor and its approaches. Tawhai Falls appears in the scene where Gollum catches a fish. Remember the area is a sacred landscape for Ngāti Tūwharetoa, not just a film set.
+  - k: Tip
+    t: Mountain weather
+    img: Ruapehu_4.jpg
+    d: Conditions on Ruapehu change fast. Bring warm layers even in summer.
+    more: Ruapehu makes its own weather. Even on a sunny day in Taupō it can be windy and cold up high, with low cloud rolling in fast. Bring a warm layer, a rain jacket and water, and check the forecast before driving up.
+heads:
+  - "Beyond the 3–4 hour radius: plan as a 2–3 day trip."
+tips:
+  - Stay in Taupō night one, National Park or Whakapapa night two.
+  - The Tongariro Alpine Crossing is nearby if anyone's keen (book shuttles).
+links:
+  - label: "DOC: Tawhai Falls Track"
+    url: https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tawhai-falls-track/

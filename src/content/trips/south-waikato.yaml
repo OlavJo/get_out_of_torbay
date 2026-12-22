@@ -1,0 +1,93 @@
+# Maungatautari, Blue Spring & Tīrau
+# Edit freely: the build checks every field against src/content.config.ts
+order: 18
+region: south
+kind: day
+title: Maungatautari, Blue Spring & Tīrau
+tagline: An island sanctuary on a mountain, and water so clear it looks unreal.
+blurb: Walk inside the pest-proof fence at Sanctuary Mountain Maungatautari, where takahē and kiwi live on the mainland. Then the corrugated-iron dog at Tīrau, the Te Waihou Walkway from the Whites Road entrance to the Blue Spring, and a soak at Okoroire's old hot springs on the way back.
+hero: Blue_Spring_in_Putaruru.jpg
+gallery:
+  - Maungatautari_Morning_Scene.JPG
+  - The_dog_and_sheep_buildings,_Tirau,_Waikato,_New_Zealand,_3_April_2008.jpg
+  - Tokoroa_From_Scenic_Lookout.jpg
+  - Te_Waihou_Walkway.jpg
+  - Te-Waihou-walkway,New_Zealand.jpg
+  - Te_Waihou_Walkway2.jpg
+  - Kaka_in_Maungatautari_Ecological_Island.JPG
+  - Nothofagus_menziesii_on_Maungatautari_mountain.jpg
+  - Two_juvenile_and_two_adult_takahe_standing_on_grass.jpg
+  - Tirau,_Main_Road.jpg
+legs:
+  - [10030, 196362]
+  - [2524, 26655]
+  - [728, 7481]
+  - [1082, 15272]
+  - [1133, 3145]
+  - [1146, 9778]
+best: Mornings for birdsong at Maungatautari. Clear sunny days for the Blue Spring colour.
+stops:
+  - name: Sanctuary Mountain Maungatautari
+    img: Maungatautari_Morning_Scene.JPG
+    ll: [-38.0189, 175.5758]
+    type: animals
+    walk: 1–2 hr enclosure walks
+    note: Entry fee; guided tours available.
+  - name: Tīrau
+    img: The_dog_and_sheep_buildings,_Tirau,_Waikato,_New_Zealand,_3_April_2008.jpg
+    ll: [-37.9833, 175.75]
+    type: town
+    walk: ""
+    note: Corrugated-iron dog and sheep buildings.
+  - name: Okoroire Hot Springs
+    ll: [-37.952, 175.805]
+    type: hot
+    walk: ""
+    note: Historic hotel with hot pools in a bush gully.
+  - name: Te Waihou Walkway (Whites Rd)
+    img: Te_Waihou_Walkway.jpg
+    approx: true
+    ll: [-38.024, 175.817]
+    type: walk
+    walk: 3 hr return to Blue Spring · or start at Leslie Rd for 30 min
+    note: Riverside walk upstream to the spring. Marker position approximate.
+  - name: Blue Spring
+    img: Blue_Spring_in_Putaruru.jpg
+    ll: [-38.0361, 175.8357]
+    type: view
+    walk: ""
+    note: "No swimming: it's a protected water source."
+  - name: Putāruru & Tokoroa
+    img: Tokoroa_From_Scenic_Lookout.jpg
+    ll: [-38.05, 175.78]
+    type: town
+    walk: ""
+    note: Timber towns. Tokoroa has a 'talking poles' carving trail.
+lookFor:
+  - k: Nature
+    t: A fenced mountain
+    img: Kaka_in_Maungatautari_Ecological_Island.JPG
+    d: Maungatautari's pest-proof fence encloses around 3,400 ha of forest, making it an inland island for some of the rarest birds in the country.
+    more: Maungatautari is an extinct volcano covered in native forest. Completing the fence in the mid-2000s made it possible to remove every introduced mammal pest inside, and species such as kiwi, takahē, hihi and tuatara have since been reintroduced.
+  - k: Geology
+    t: Why the water glows
+    img: Blue_Spring_in_Putaruru.jpg
+    d: The Blue Spring's water spends decades filtering through volcanic ignimbrite before it surfaces, so it is extremely clear and stays near 11°C year round.
+    more: "The clarity is about what isn't in the water: very few particles or algae. That lets light travel deep and reflect off the pale sand and water plants, giving the blue-green glow. The spring feeds the Waihou River and is an important drinking-water source."
+  - k: Culture
+    t: Raukawa
+    img: Tokoroa_From_Scenic_Lookout.jpg
+    d: The iwi of the South Waikato. Ask about the history of the mountain at the visitor centre.
+    more: Raukawa are the iwi of the South Waikato. Their lands include the forests and rivers around Putāruru and Tokoroa. Maungatautari is also important to Ngāti Korokī Kahukura and Ngāti Hauā.
+  - k: Tip
+    t: Stay on the boardwalk
+    img: Te-Waihou-walkway,New_Zealand.jpg
+    d: The Blue Spring banks are fragile; stay on the track and don't wade.
+    more: Swimming and wading at the spring were banned to protect its fragile riverbank plants and water quality. The walkway keeps you close enough for great photos.
+heads: []
+tips:
+  - Combine with the Waikato River trails by bike if you have a second day.
+  - "Okoroire pools are popular: check opening hours."
+links:
+  - label: Sanctuary Mountain Maungatautari
+    url: https://www.google.com/search?q=Sanctuary+Mountain+Maungatautari+visit

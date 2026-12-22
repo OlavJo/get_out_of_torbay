@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { getTrips } from '../lib/trips';
+
+interface Props { title: string; description: string; image?: string; color?: string }
+const { title, description, image, color = '#2dd4bf' } = Astro.props;
+const trips = await getTrips();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0b1016" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- share previews (WhatsApp, Messenger, iMessage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Get out of Torbay" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  {image && <meta property="og:image" content={image} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://commons.wikimedia.org" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" />
+</head>
+<body style={`--c:${color}`}>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="dot"></span>Get out of Torbay</a>
+      <span class="sp"></span>
+      <a class="btn ghost" href="/#map" aria-label="Map"><Icon name="map" /><span class="lbl">Map</span></a>
+      <a class="btn ghost" href="/#trips" aria-label="All trips"><Icon name="menu" /><span class="lbl">Trips</span></a>
+      <button class="btn" id="open-search" aria-label="Search" title="Search (/)"><Icon name="search" /><span class="lbl">Search</span></button>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site">
+    <div class="wrap">
+      <p>{trips.length} trips from Torbay. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: tap any photo credit for the author and licence. Maps © Esri, OpenStreetMap contributors and OpenTopoMap; driving routes from OSRM. Drive times are free-flow estimates.</p>
+      <p>Track status changes after storms and fires. Check the linked council or DOC page before you go.</p>
+    </div>
+  </footer>
+
+  <dialog class="search" id="search" aria-label="Search the trips">
+    <div class="in">
+      <div class="hd"><span class="kicker">Search every trip</span><button class="btn ghost" data-close aria-label="Close"><Icon name="x" /></button></div>
+      <div id="pf"><p class="noscript-search">Search loads after the site is built (it uses Pagefind).</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="lb" id="lightbox" aria-label="Photo viewer">
+    <button class="btn x" data-close aria-label="Close"><Icon name="x" /></button>
+    <button class="btn nav prev" data-step="-1" aria-label="Previous photo"><Icon name="left" /></button>
+    <button class="btn nav next" data-step="1" aria-label="Next photo"><Icon name="right" /></button>
+    <figure><img alt="" /><figcaption><span class="cap"></span> · <span class="pos"></span> · <a target="_blank" rel="noopener">Author &amp; licence</a></figcaption></figure>
+  </dialog>
+
+  <script>
+    import { initSearch } from '../scripts/search';
+    import { initLightbox } from '../scripts/lightbox';
+    initSearch();
+    initLightbox();
+    if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

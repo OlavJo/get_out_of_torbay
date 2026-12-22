@@ -1,0 +1,90 @@
+# Te Aroha & Wairere Falls
+# Edit freely: the build checks every field against src/content.config.ts
+order: 16
+region: south
+kind: day
+title: Te Aroha & Wairere Falls
+tagline: A soda-water geyser, an Edwardian spa town and the tallest waterfall in the North Island.
+blurb: "Te Aroha Domain is a gem: the Mokena Geyser, mineral pools and a museum in the old bath house. Climb to the Whakapipi Lookout, or find Tunakohoia waterfall, then drive south to walk to the top of Wairere Falls, 153 m of water pouring off the Kaimai escarpment."
+hero: Wairere_Falls.jpg
+gallery:
+  - Cadman_Bath_House_(former)_Te_Aroha.jpg
+  - Mokena_Geyser_-_Te_Aroha.jpg
+  - Wairere_Falls2.jpg
+  - Wairerefallstop.jpg
+  - Wairere_Stream_17.jpg
+  - Domain_Historic_Area_Te_Aroha.jpg
+  - Te_Aroha_Domain_Gazebo.jpg
+  - Te_Aroha_Band_Rotunda.jpg
+  - Mokena_Hou_Geyser.jpg
+  - MountTe_ArohaNZ.jpg
+legs:
+  - [7912, 165061]
+  - [20, 122]
+  - [159, 1085]
+  - [681, 4651]
+  - [2100, 40743]
+best: After rain for the falls. Weekdays are quiet.
+stops:
+  - name: Te Aroha Domain & Mokena Geyser
+    img: Mokena_Hou_Geyser.jpg
+    ll: [-37.542, 175.713]
+    type: hot
+    walk: Domain stroll
+    note: Hot mineral spa pools next to the geyser.
+  - name: Te Aroha Museum
+    img: Cadman_Bath_House_(former)_Te_Aroha.jpg
+    ll: [-37.5415, 175.7125]
+    type: culture
+    walk: ""
+    note: In the former Cadman Bath House.
+  - name: Whakapipi Lookout
+    img: MountTe_ArohaNZ.jpg
+    approx: true
+    ll: [-37.545, 175.721]
+    type: view
+    walk: 1 hr return from the geyser
+    note: Zigzags up through old pines and pūriri to a town view.
+  - name: Tunakohoia Falls
+    approx: true
+    ll: [-37.525, 175.725]
+    type: falls
+    walk: 1 hr 20 return
+    note: Partially seen due to track washouts.
+  - name: Wairere Falls
+    img: Wairere_Falls.jpg
+    ll: [-37.7305, 175.863]
+    type: falls
+    walk: 1.5 hr to lookout · 3–4 hr to top
+    note: Track officially reopened in November 2026.
+lookFor:
+  - k: Geology
+    t: A soda-water geyser
+    img: Mokena_Geyser_-_Te_Aroha.jpg
+    d: Mokena is often described as the world's only known hot soda-water geyser. It erupts regularly; ask at the pools when it's due.
+    more: "Mokena's water is naturally carbonated: it's charged with carbon dioxide from deep below, which drives the eruptions. Te Aroha's mineral waters drew visitors from the 1880s, and the Domain grew into one of the country's main Edwardian spas."
+  - k: Geology
+    t: The Kaimai fault scarp
+    img: Wairerefallstop.jpg
+    d: "Wairere Falls drops off the edge of a big fault line: the Hauraki Plains sank while the Kaimai Range was pushed up."
+    more: The Hauraki Rift is a slowly widening crack in the Earth's crust. The Hauraki Plains are the sunken floor of the rift, and the Kaimai–Mamaku Range its uplifted shoulder. Wairere Falls pours off that shoulder in a series of drops.
+  - k: Culture
+    t: Te Aroha
+    img: MountTe_ArohaNZ.jpg
+    d: The mountain's name means 'love'. Ngāti Rāhiri Tumutumu and other Hauraki iwi hold mana here.
+    more: One story tells of a Te Arawa chief, lost and far from home, who climbed the mountain, saw his homeland and felt aroha (love) for it. Other iwi tell their own versions, and the mountain is important to several Hauraki and Waikato peoples.
+  - k: Tip
+    t: Top or lookout
+    img: Wairere_Stream_17.jpg
+    d: The lookout gives the classic view of the falls. The top is a steep, longer slog with a view over the Waikato.
+    more: The track climbs steadily through forest, with boardwalks and stairs, to a viewing platform facing the falls. Continuing to the top adds steep climbing but gives a sweeping view across the Waikato plains.
+heads:
+  - Wairere Falls Track reopened on 4 November 2026 after repairs. Expect upgrades and possible busy weekends.
+tips:
+  - Book a private spa pool at the Domain.
+  - Hobbiton (Matamata) is 20 min from Wairere Falls if you want to add it.
+links:
+  - label: "DOC: Wairere Falls Track reopens"
+    url: https://www.doc.govt.nz/news/media-releases/2026-media-releases/wairere-falls-track-reopens/
+  - label: Te Aroha walks
+    url: https://www.tearohanz.co.nz/see-do/walks

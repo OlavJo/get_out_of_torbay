@@ -1,0 +1,31 @@
+{
+  "HOME": {
+    "name": "Torbay",
+    "ll": [
+      -36.6956,
+      174.7519
+    ]
+  },
+  "REGIONS": {
+    "auckland": {
+      "label": "Close to home",
+      "sub": "Tāmaki Makaurau · Auckland",
+      "color": "#2dd4bf"
+    },
+    "north": {
+      "label": "Up north",
+      "sub": "Te Tai Tokerau · Northland & Rodney",
+      "color": "#4fc1ff"
+    },
+    "south": {
+      "label": "South & east",
+      "sub": "Waikato · Hauraki · Bay of Plenty",
+      "color": "#0ea5e9"
+    },
+    "stretch": {
+      "label": "Bigger adventures",
+      "sub": "Beyond the 3–4 hour radius",
+      "color": "#a78bfa"
+    }
+  }
+}

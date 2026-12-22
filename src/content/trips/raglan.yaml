@@ -1,0 +1,91 @@
+# Raglan & Karioi
+# Edit freely: the build checks every field against src/content.config.ts
+order: 17
+region: south
+kind: day
+title: Raglan & Karioi
+tagline: Surf town, a 55 m waterfall and a volcano with chains near the top.
+blurb: Break the trip at Hamilton Gardens, then roll into laid-back Raglan. Walk from Te Toto Gorge up Mt Karioi (or just to the lookout), watch surfers at Ngarunui and Manu Bay, and finish at Waireinga / Bridal Veil Falls.
+hero: Ngarunui_beach.jpg
+gallery:
+  - Bridal_Veil_Falls_(Pakoka_River).jpg
+  - Italian_Renaissance_Garden_in_Hamilton_Gardens_along_central_axis.jpg
+  - Waireinga_Falls.jpg
+  - Mt._Karioi,_Raglan_and_Whaingaroa_Harbour.jpg
+  - Raglan,_Manu_Bay,_surfers_in_the_morning.jpg
+  - Raglan,_Manu_Bay_in_the_morning.jpg
+  - Raglan_wharf.jpg
+  - Bridal_Veil_Falls,_Waikato,_New_Zealand.jpg
+  - Bridal_Veil_Falls_from_bottom_(1)_(Waikato).jpg
+  - Karioi_ridges_from_summit.jpg
+  - Climbing_the_chain_from_Te_Toto_to_Karioi_Lookout.jpg
+  - Hamilton_Gardens_-_Indian_Char_Bagh_Garden.JPG
+  - Tudor_Garden_1,_Hamilton_Gardens,_2023-11-25.jpg
+legs:
+  - [7096, 149139]
+  - [2838, 49413]
+  - [851, 9231]
+  - [1298, 5660]
+  - [3498, 33560]
+best: Any season. Calm, clear days for Karioi's views.
+stops:
+  - name: Hamilton Gardens
+    img: Italian_Renaissance_Garden_in_Hamilton_Gardens_along_central_axis.jpg
+    ll: [-37.8046, 175.3039]
+    type: garden
+    walk: 1–2 hr
+    note: Themed gardens from around the world.
+  - name: Raglan town
+    img: Raglan_wharf.jpg
+    ll: [-37.8, 174.8833]
+    type: food
+    walk: ""
+    note: Cafés, wharf and harbour.
+  - name: Ngarunui Beach & Manu Bay
+    img: Raglan,_Manu_Bay,_surfers_in_the_morning.jpg
+    ll: [-37.817, 174.807]
+    type: beach
+    walk: ""
+    note: Patrolled beach; Manu Bay is the famous left-hand surf break.
+  - name: Te Toto Gorge & Karioi Track
+    img: Climbing_the_chain_from_Te_Toto_to_Karioi_Lookout.jpg
+    ll: [-37.846, 174.7795]
+    type: walk
+    walk: Lookout 20 min · summit 5–6 hr return
+    note: Steep, with chains and ladders near the top.
+  - name: Waireinga / Bridal Veil Falls
+    img: Bridal_Veil_Falls,_Waikato,_New_Zealand.jpg
+    ll: [-37.9086, 174.8967]
+    type: falls
+    walk: 10 min to top · steps to base
+    note: A 55 m plunge over basalt.
+lookFor:
+  - k: Geology
+    t: Karioi volcano
+    img: Mt._Karioi,_Raglan_and_Whaingaroa_Harbour.jpg
+    d: Karioi is an extinct basalt volcano a couple of million years old. Te Toto Gorge is a deep valley carved into its flank.
+    more: Karioi is part of a line of basalt volcanoes along the western Waikato that includes Pirongia. Its eroded flanks drop steeply to a rocky coast, with lava flows visible in the cliffs. The bush on the mountain is home to a growing seabird and native bird restoration project.
+  - k: Story
+    t: Endless Summer
+    img: Raglan,_Manu_Bay_in_the_morning.jpg
+    d: Manu Bay's long left-hand wave was made famous by the 1966 surf film 'The Endless Summer'.
+    more: Raglan's breaks (Manu Bay, Whale Bay and Indicators) are long, peeling left-hand point breaks over boulder reefs. On a good swell rides can be very long, which is what made the place famous.
+  - k: Culture
+    t: Whāingaroa
+    img: Ngarunui_beach.jpg
+    d: The harbour's Māori name. Ngāti Māhanga and Tainui hapū have deep ties here; Karioi is a sleeping woman in local tradition.
+    more: Whāingaroa means 'the long pursuit'. The harbour was settled by Tainui people, and Ngāti Māhanga and other hapū have strong connections here. Local stories describe Karioi as a sleeping woman stretched along the coast.
+  - k: Tip
+    t: Steps
+    img: Bridal_Veil_Falls_from_bottom_(1)_(Waikato).jpg
+    d: Bridal Veil's base is around 260 steps down. The view from the bottom is worth the climb back.
+    more: The upper viewing platforms are easy. The stairs down to the base are steep, but you get the full height of the falls and the spray in your face.
+heads: []
+tips:
+  - "The Karioi summit is a serious tramp: start early and carry water."
+  - Fish & chips on the Raglan wharf.
+links:
+  - label: Karioi summit track (DOC)
+    url: https://www.google.com/search?q=Karioi+summit+track+Te+Toto+DOC
+  - label: Hamilton Gardens
+    url: https://hamiltongardens.co.nz

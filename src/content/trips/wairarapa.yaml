@@ -1,0 +1,65 @@
+# Pūtangirua Pinnacles & Cape Palliser
+# Edit freely: the build checks every field against src/content.config.ts
+order: 24
+region: stretch
+kind: stretch
+title: Pūtangirua Pinnacles & Cape Palliser
+tagline: The Paths of the Dead, a seal colony and the southern tip of the island.
+blurb: "The big one: a long weekend at the bottom of the island. Walk the stream bed between eroded gravel spires at Pūtangirua, drive the wild coast to Cape Palliser lighthouse and its fur seals, and recover in the vineyards of Martinborough."
+hero: Afternoon_view_over_Putangirua_Pinnacles_area.jpg
+gallery:
+  - Cape_Palliser_Lighthouse_NZ.jpg
+  - Putangirua_Pinnacles_2.jpg
+  - Putangirua_Pinnacles_from_lookout.jpg
+  - Putangirua_Stream_upstream_towards_cliffs_near_pinnacles.jpg
+  - Putangirua_Pinnacles_overview4.jpg
+  - Seal_at_Cape_Palliser.jpg
+  - Aorangi_Forest_Park_-_Cape_Palliser,_New_Zealand_(4).JPG
+  - IMG9408_Martinborough_vineyards,_New_Zealand.jpg
+legs:
+  - [30961, 662656]
+  - [3450, 47872]
+  - [5841, 31632]
+best: 3–4 days. Break the drive in Taupō or Napier.
+stops:
+  - name: Martinborough
+    img: IMG9408_Martinborough_vineyards,_New_Zealand.jpg
+    ll: [-41.218, 175.458]
+    type: food
+    walk: ""
+    note: Wine village with bikes for hire.
+  - name: Pūtangirua Pinnacles
+    img: Afternoon_view_over_Putangirua_Pinnacles_area.jpg
+    ll: [-41.4467, 175.2467]
+    type: walk
+    walk: 3–4 hr loop
+    note: Badlands spires; a DOC campsite at the road end.
+  - name: Cape Palliser
+    img: Cape_Palliser_Lighthouse_NZ.jpg
+    ll: [-41.612, 175.29]
+    type: view
+    walk: 250+ steps to the lighthouse
+    note: Fur seal colony along the shore. Keep 20 m away.
+lookFor:
+  - k: Geology
+    t: Badlands
+    img: Putangirua_Pinnacles_overview4.jpg
+    d: The pinnacles are old gravels, uplifted and then eroded by rain into spires capped by harder boulders.
+    more: The pinnacles are being carved from a thick layer of gravel and silt deposited by old rivers. Rain erodes the softer material faster, but boulders or harder layers on top act like umbrellas, protecting the columns beneath and leaving tall spires.
+  - k: Story
+    t: Dimholt Road
+    img: Putangirua_Pinnacles_from_lookout.jpg
+    d: Peter Jackson filmed the Paths of the Dead here for The Return of the King.
+    more: The film crew used the valley's narrow canyon and eerie spires for Aragorn, Legolas and Gimli's ride to find the Army of the Dead. The DOC campsite at the road end is a good base for exploring.
+  - k: Nature
+    t: Kekeno
+    img: Seal_at_Cape_Palliser.jpg
+    d: New Zealand fur seals haul out along the cape; pups are around in summer.
+    more: Kekeno (New Zealand fur seals) haul out on the rocks below the lighthouse. Keep at least 20 m away, never get between a seal and the sea, and keep dogs well away. Pups born in early summer may be left alone while their mothers feed at sea.
+heads:
+  - Far outside the 3–4 hour radius. Included because it was on your list.
+tips:
+  - The coast road is narrow and exposed in southerlies.
+links:
+  - label: Pūtangirua Pinnacles Track (DOC)
+    url: https://www.google.com/search?q=Putangirua+Pinnacles+Track+DOC

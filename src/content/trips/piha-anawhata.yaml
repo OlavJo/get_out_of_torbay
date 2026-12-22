@@ -1,0 +1,97 @@
+# Piha & Anawhata
+# Edit freely: the build checks every field against src/content.config.ts
+order: 1
+region: auckland
+kind: day
+title: Piha & Anawhata
+tagline: Black sand, a lion-shaped rock, and the newly reopened ridge to Kuataika trig.
+blurb: The classic West Coast day, upgraded. Start in the bush at Fairy Falls, call in at Arataki for the view and the carvings, then drop to Piha for Kitekite Falls and Lion Rock. Finish on the wilder side at Anawhata, where the Kuataika Track reopened in May 2026 after years of closure.
+hero: Piha_and_Lion_Rock.JPG
+gallery:
+  - Fairy_Falls_20241227_125850.jpg
+  - Young_kauri_on_Fairy_Falls_Track_20241227_130319.jpg
+  - Kitekite_Falls,_Piha_(2013)_04.jpg
+  - Aerial_view_of_Anawhata_(cropped).jpg
+  - Arataki_Visitor_Centre.jpg
+  - Waitakere_Ranges_from_Scenic_Drive.jpg
+  - Lion_Rock,_from_North_Piha.jpg
+  - Toetoe_plumes_and_Lion_Rock.JPG
+  - Lion_Rock,_Piha_Beach.jpg
+  - Kitekite_Falls,_Piha,_Auckland.jpg
+  - Kitekite_from_track.jpg
+  - Anawhata_Beach_in_2010_01.jpg
+  - Anawhata_River_and_native_bush_(20878902734).jpg
+  - A_southerly_view_of_Piha_Beach_and_Lion_Rock,_2010.jpg
+  - North_Piha_Beach.jpg
+  - Waitakere_Ranges_and_Henderson_Valley.jpg
+legs:
+  - [2804, 41054]
+  - [1050, 13756]
+  - [895, 15001]
+  - [484, 4776]
+  - [2180, 20088]
+best: Any season. Calm, sunny days for the beaches; after rain for the falls.
+stops:
+  - name: Fairy Falls Track
+    img: Fairy_Falls_20241227_125850.jpg
+    approx: true
+    ll: [-36.905, 174.563]
+    type: falls
+    walk: 1–2 hr return · steep steps
+    note: Partly reopened in 2026 after the November 2025 fire. Check status before you go.
+  - name: Arataki Visitor Centre
+    img: Arataki_Visitor_Centre.jpg
+    ll: [-36.947, 174.6065]
+    type: culture
+    walk: Nature trail 30–60 min
+    note: Big carved pou and a sweeping view over the ranges and Manukau Harbour.
+  - name: Kitekite Falls
+    img: Kitekite_Falls,_Piha_(2013)_04.jpg
+    ll: [-36.9608, 174.4897]
+    type: falls
+    walk: 1–1.5 hr loop · easy
+    note: A 40 m, three-tiered fall with a swimming pool at its foot.
+  - name: Piha Beach & Lion Rock
+    img: Piha_and_Lion_Rock.JPG
+    ll: [-36.954, 174.471]
+    type: beach
+    walk: Beach wander
+    note: Swim only between the flags. Piha's rips are serious.
+  - name: Anawhata Beach & Kuataika Track
+    img: Anawhata_Beach_in_2010_01.jpg
+    ll: [-36.9208, 174.456]
+    type: walk
+    walk: 1.5 hr or 3 hr return · steep
+    note: Remote beach below cliffs; the Kuataika trig gives a huge coastal panorama.
+lookFor:
+  - k: Geology
+    t: A volcano that wore away
+    img: Waitakere_Ranges_from_Scenic_Drive.jpg
+    d: The Waitākere Ranges are the eroded roots of a huge volcano that sat offshore about 15–20 million years ago. Lion Rock is a remnant of a volcanic vent.
+    more: The volcano, often called the Waitākere volcano, built a cone that may have stood well over 1,000 m high to the west of today's coast. Millions of years of erosion stripped it back, leaving the hard lava flows, breccias and sandstones you walk over in the ranges today. The cliffs between Piha and Anawhata show its layered insides clearly.
+  - k: Geology
+    t: Why the sand is black
+    img: North_Piha_Beach.jpg
+    d: It's titanomagnetite iron sand, washed north along the coast from the Taranaki volcanoes. Try a magnet on it.
+    more: Titanomagnetite is rich in iron and titanium, which makes it dense and dark, and it soaks up the sun. On a summer afternoon the dry sand can be hot enough to burn bare feet, so carry jandals down to the water.
+  - k: Culture
+    t: Te Kawerau ā Maki
+    img: Arataki_Visitor_Centre.jpg
+    d: The iwi of these ranges. Lion Rock (Whakaari) was a fortified pā. The carvings at Arataki tell their story.
+    more: Te Kawerau ā Maki have lived in the Waitākere Ranges for centuries and are the iwi with mana whenua here. They placed a rāhui over the forest in 2017 to protect kauri from dieback, which is why many tracks were rebuilt with boardwalks and hygiene stations before reopening.
+  - k: Nature
+    t: Kauri
+    img: Young_kauri_on_Fairy_Falls_Track_20241227_130319.jpg
+    d: Watch for these giants on the bush tracks. Kauri dieback spreads in soil, so use every boot-cleaning station.
+    more: "Kauri dieback is caused by a microscopic, soil-borne pathogen with no known cure. A pinhead of soil on a boot can carry it, so the cleaning stations really matter. Young kauri are called rickers: tall and slender, before they grow their massive trunks."
+heads:
+  - Fairy Falls reopened only partly after the 2025 fire. Check Auckland Council's track status page before you go.
+tips:
+  - Clean and spray your shoes at every hygiene station; it's mandatory.
+  - Piha car parks fill by 10am on summer weekends.
+  - Anawhata Road is narrow and unsealed at the end.
+links:
+  - label: "Auckland regional parks: track status"
+    url: https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/default.aspx
+  - label: Tracks reopening news (May 2026)
+    url: https://ourauckland.aucklandcouncil.govt.nz/news/2026/05/the-waitakere-ranges-are-calling/

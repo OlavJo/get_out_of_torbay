@@ -1,0 +1,98 @@
+# Rotorua: springs, rails & a hot creek
+# Edit freely: the build checks every field against src/content.config.ts
+order: 20
+region: south
+kind: overnight
+title: "Rotorua: springs, rails & a hot creek"
+tagline: Drive your own railcar, walk with redwoods, then soak in a hot waterfall.
+blurb: Arrive over the Mamaku Plateau, past its strange ignimbrite tors, for a self-drive Rail Cruising trip, wander the crystal Hamurana Springs, watch rafters drop Ōkere's Tutea Falls, then spend the next morning in the Redwoods before a soak in Kerosene Creek on the way south.
+hero: Kerosene_Creek,_Geothermal_Hot_Waterfall_(31904686743).jpg
+gallery:
+  - Scene_from_a_Mamaku_RailCruiser_-_panoramio.jpg
+  - Hamurana_Stream.JPG
+  - Kayakers_at_Okere_Falls_(Kaituna_River).jpg
+  - Redwoods_Forest_Rotorua_09.jpg
+  - Trout_in_the_Hamurana_Stream.JPG
+  - Okere_Falls_(Kaituna_River).jpg
+  - Okere_falls.jpg
+  - Redwoods_Forest_Rotorua_12.jpg
+  - Redwoods_Forest_Rotorua_16.jpg
+  - Government_Gardens_in_Rotorua_06.jpg
+  - Government_Gardens_in_Rotorua_03.jpg
+legs:
+  - [10088, 221911]
+  - [840, 11481]
+  - [2025, 23441]
+  - [1336, 13154]
+  - [1523, 19403]
+  - [2753, 32092]
+best: "Overnight in Rotorua. Rail Cruising runs set departures: book ahead."
+stops:
+  - name: Mamaku Tors
+    approx: true
+    ll: [-38.0336, 176.0186]
+    type: view
+    walk: Roadside stop
+    note: Weathered ignimbrite rock columns standing proud of the paddocks along SH 5 on the Mamaku Plateau. Most are on private farmland, so enjoy them from the road.
+  - name: Rail Cruising (Mamaku)
+    img: Scene_from_a_Mamaku_RailCruiser_-_panoramio.jpg
+    approx: true
+    ll: [-38.0995, 176.082]
+    type: ride
+    walk: 19 km return · ~90 min
+    note: Self-drive hybrid railcars on the old Rotorua line. A longer trip leaves from Ngongotahā.
+  - name: Hamurana Springs
+    img: Hamurana_Stream.JPG
+    ll: [-38.0308, 176.255]
+    type: walk
+    walk: 45 min loop
+    note: The deepest natural freshwater spring in the North Island, under redwoods.
+  - name: Ōkere Falls
+    img: Kayakers_at_Okere_Falls_(Kaituna_River).jpg
+    ll: [-38.0143, 176.3455]
+    type: falls
+    walk: 1 hr return
+    note: Watch rafts drop the 7 m Tutea Falls.
+  - name: Redwoods Whakarewarewa
+    img: Redwoods_Forest_Rotorua_09.jpg
+    ll: [-38.158, 176.274]
+    type: walk
+    walk: 30 min – 3 hr
+    note: Californian redwoods planted in 1901; treetop walk too.
+  - name: Kerosene Creek
+    img: Kerosene_Creek,_Geothermal_Hot_Waterfall_(31904686743).jpg
+    ll: [-38.3355, 176.3863]
+    type: hot
+    walk: 5 min from car park
+    note: Free natural hot stream with a small waterfall pool.
+lookFor:
+  - k: Geology
+    t: Inside a caldera
+    img: Scene_from_a_Mamaku_RailCruiser_-_panoramio.jpg
+    d: Lake Rotorua fills a collapsed volcano formed about 240,000 years ago. The Mamaku Plateau you drive across is made of its ignimbrite.
+    more: "Rotorua sits in the Taupō Volcanic Zone, where the crust is being stretched and thinned. Heat rising from deep below drives the geysers, mud pools and hot springs, and the town's geothermal energy heats homes and businesses. On the Mamaku Plateau, weathering has carved that ignimbrite into tors: rock columns and knobs where the harder, more jointed parts of the old flow have outlasted the softer rock around them. Look for them in the paddocks beside SH 5 as you cross the plateau."
+  - k: Culture
+    t: Te Arawa
+    img: Government_Gardens_in_Rotorua_06.jpg
+    d: The Te Arawa iwi have hosted visitors here for 150 years. Ōhinemutu village and its carved church are worth a quiet visit.
+    more: Te Arawa trace their ancestry to the Te Arawa waka, which arrived at Maketū. Their guiding traditions began in the 1800s at the Pink and White Terraces, and continue today at Whakarewarewa and other cultural experiences around the lakes.
+  - k: Nature
+    t: Spring water
+    img: Trout_in_the_Hamurana_Stream.JPG
+    d: Hamurana pours out millions of litres an hour through a pumice-sand floor; watch the sand 'dancing'.
+    more: Hamurana is fed by rain that soaks into the surrounding plateau and travels underground for years before emerging. The stream flows into Lake Rotorua and is a nursery for trout, which you can often see holding in the current.
+  - k: Tip
+    t: Hot water safety
+    img: Kerosene_Creek,_Geothermal_Hot_Waterfall_(31904686743).jpg
+    d: "In natural hot pools like Kerosene Creek, keep your head above the water: rare but dangerous amoebae can live in warm geothermal water."
+    more: Naegleria fowleri, a microscopic amoeba, can live in warm natural water and is dangerous only if water goes up your nose. Keeping your head above water and not splashing your face reduces the risk to almost nothing.
+heads:
+  - Kerosene Creek is unpatrolled and unmanaged. Don't leave valuables in the car, and keep your head above water.
+tips:
+  - Hamurana Springs may charge a small entry fee.
+  - Rotorua's Government Gardens and lakefront are free evening walks.
+links:
+  - label: Rotorua Rail Cruising
+    url: https://www.newzealand.com/ca/plan/business/railcruising-self-drive-rail-cars/
+  - label: Rotorua walks
+    url: https://www.rotoruanz.com/things-to-do/walking-hiking

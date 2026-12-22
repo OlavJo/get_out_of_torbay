@@ -1,0 +1,89 @@
+# Whangārei Heads & Tutukākā
+# Edit freely: the build checks every field against src/content.config.ts
+order: 12
+region: north
+kind: overnight
+title: Whangārei Heads & Tutukākā
+tagline: Volcanic peaks with a legend, a coastal traverse and the gateway to the Poor Knights.
+blurb: "Climb Mt Manaia's stone pinnacles, then take on the Te Whara / Bream Head track for one of Northland's best views. Day two: Whangārei Falls, the marina at Tutukākā and the golden sweep of Matapouri."
+hero: Mt_Manaia.JPG
+gallery:
+  - Mt_Lion.JPG
+  - Whangarei_Water_Fall.jpg
+  - New_Zealand-_Matapouri_Bay.jpg
+  - Tutukaka_marina.jpg
+  - Across_the_harbour_featuring_Mount_Aubrey_and_Mount_Manaia.jpg
+  - Mt_Manaia_from_camp.JPG
+  - Mt_Manaia_Ridge_(235408845).jpg
+  - Bream_Head_end.jpg
+  - Bream_Head_&_Poor_Knights._(48753336988).jpg
+  - Whangarei_Falls,_NZ.jpg
+  - Matapouri.jpg
+  - Archway_Island_south_of_Aorangi_Island_1.jpg
+legs:
+  - [9074, 169726]
+  - [798, 9072]
+  - [3007, 40954]
+  - [1281, 23212]
+  - [472, 6911]
+best: Overnight in Whangārei or Tutukākā. Clear days for the summits.
+stops:
+  - name: Mt Manaia
+    img: Mt_Manaia_from_camp.JPG
+    ll: [-35.8175, 174.5097]
+    type: view
+    walk: 1.5–2 hr return · steep steps
+    note: The jagged summit seen from all over the harbour.
+  - name: Bream Head / Te Whara
+    img: Bream_Head_end.jpg
+    ll: [-35.8543, 174.5913]
+    type: walk
+    walk: 4–5 hr return from Urquharts Bay
+    note: Ridge track to rocky tors and lighthouse-wide views.
+  - name: Whangārei Falls
+    img: Whangarei_Falls,_NZ.jpg
+    ll: [-35.684, 174.336]
+    type: falls
+    walk: 20–30 min loop
+    note: A 26 m curtain fall over a basalt ledge, right in the suburbs.
+  - name: Tutukākā
+    img: Tutukaka_marina.jpg
+    ll: [-35.6106, 174.5244]
+    type: beach
+    walk: ""
+    note: Boats leave here for the Poor Knights Islands.
+  - name: Matapōuri Beach
+    img: New_Zealand-_Matapouri_Bay.jpg
+    ll: [-35.5653, 174.5042]
+    type: beach
+    walk: Swim
+    note: A sheltered golden bay; Whale Bay is a short bush walk north.
+lookFor:
+  - k: Culture
+    t: The story of Manaia
+    img: Mt_Manaia_Ridge_(235408845).jpg
+    d: "Ngātiwai and Ngāpuhi tell of the chief Manaia and his family, turned to stone on the mountain. The summit is tapu: enjoy it respectfully."
+    more: In the story, the chief Manaia, his wife, children and a slave were turned to stone as punishment for a betrayal, and the rocky pinnacles on the summit are said to be them. Different hapū tell versions of the story, so ask locally if you get the chance.
+  - k: Geology
+    t: Old volcanoes
+    img: Bream_Head_&_Poor_Knights._(48753336988).jpg
+    d: The Heads are the eroded remains of volcanoes about 20 million years old. The tors on Bream Head are hard lava left standing.
+    more: The Whangārei Heads peaks (Manaia, Te Whara/Bream Head and Mt Lion) are part of an old volcanic arc that was active around 20 million years ago. Erosion has stripped away the softer rock to leave the dramatic spires.
+  - k: Nature
+    t: Poor Knights
+    img: Archway_Island_south_of_Aorangi_Island_1.jpg
+    d: Jacques Cousteau ranked the Poor Knights Islands among the world's best dive sites. A day boat trip from Tutukākā is unforgettable.
+    more: The Poor Knights lie on the edge of warm subtropical currents, so they host tropical fish, sponges and soft corals rarely seen elsewhere in New Zealand. The islands are a nature reserve with no landing allowed, so the boat trip and the water are the experience.
+  - k: Culture
+    t: Respect the rāhui
+    img: Matapouri.jpg
+    d: The Mermaid Pools at Matapōuri have been closed under a hapū rāhui since 2019 to let them recover. Please don't go.
+    more: A rāhui is a traditional restriction placed by tangata whenua to protect a place or resource. At the Mermaid Pools it's in place because heavy visitor numbers were damaging the pools. Matapōuri beach and the walk to Whale Bay are lovely alternatives.
+heads:
+  - Mermaid Pools (Matapōuri) remain closed under rāhui. The beach itself is open and welcoming.
+tips:
+  - Book accommodation early in summer.
+  - Bream Head track is long and steep; carry plenty of water.
+links:
+  - label: Te Whara / Bream Head track status
+    url: https://www.google.com/search?q=Te+Whara+Bream+Head+track+DOC
