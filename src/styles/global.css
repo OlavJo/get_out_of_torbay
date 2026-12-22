@@ -282,3 +282,7 @@ footer.site a{color:var(--muted)}
   .stop,.look,.plist li,.heads li,.best{background:none; border-color:#bbb; color:#000; break-inside:avoid}
   .blurb,.look p,.stop .n,.muted{color:#222}
 }
+/* photo credits */
+.credits{padding-block:40px 60px}
+.credits ul{padding-left:1.1em; color:var(--muted); font-size:14px; line-height:1.7}
+.credits a{color:var(--text)}

@@ -24,7 +24,7 @@ const stopsJson = t.stops.map(s => ({
 const names = [HOME.name, ...t.route.map(s => s.name)];
 const mapJson = JSON.stringify({ id: t.id, col: t.col, home: HOME.ll, stops: stopsJson, legs: t.legs, route: routes[t.id] ?? null, names });
 const lb = `g-${t.id}`;
-const pic = (ref: string) => ({ 'data-lb': lb, 'data-src': photo(ref, 1600), 'data-cap': caption(ref), 'data-credit': credit(ref).href, 'data-video': videoSrc(ref) });
+const pic = (ref: string) => ({ 'data-lb': lb, 'data-src': photo(ref, 1600), 'data-cap': caption(ref), 'data-credit': credit(ref).href, 'data-by': credit(ref).who, 'data-video': videoSrc(ref) });
 const nVideos = t.gallery.filter(isVideo).length;
 const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const offlineUrls = JSON.stringify([
@@ -54,7 +54,7 @@ const first = t.route[0];
           {t.totSec != null && <span><Icon name="clock" /> {fmtDur(t.totSec)} driving in total</span>}
         </div>
       </div>
-      {credit(t.hero).href && <span class="credit-line"><a href={credit(t.hero).href} target="_blank" rel="noopener" data-pagefind-ignore>Photo: Wikimedia Commons</a></span>}
+      {credit(t.hero).href && <span class="credit-line"><a href={credit(t.hero).href} target="_blank" rel="noopener" data-pagefind-ignore>Photo: {credit(t.hero).who}</a></span>}
     </section>
 
     <nav class="toc" aria-label="On this page" data-pagefind-ignore>

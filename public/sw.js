@@ -65,7 +65,7 @@ self.addEventListener('message', e => {
           const same = url.startsWith('/');
           const res = await fetch(url, same ? {} : { mode: 'no-cors' });
           if (!res.ok && res.type !== 'opaque') throw 0;
-          await (!same ? media : url.startsWith('/_astro/') ? assets : pages).put(url, res);
+          await (!same ? media : url.endsWith('/') ? pages : assets).put(url, res);
         } catch { failed++; }
         done++; port.postMessage({ done, total: urls.length, failed });
       }

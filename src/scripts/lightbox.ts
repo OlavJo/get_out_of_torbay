@@ -1,7 +1,7 @@
 /* Any element with data-lb="<group>" and data-src opens the shared photo viewer.
    Photos in the same group (in page order, duplicates removed) can be swiped
    or arrowed through. */
-type Pic = { src: string; cap: string; credit: string; video?: string };
+type Pic = { src: string; cap: string; credit: string; by: string; video?: string };
 export function initLightbox() {
   const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
   if (!dlg) return;
@@ -13,7 +13,7 @@ export function initLightbox() {
     if (vid.hasAttribute('src')) stopVideo();
     vid.hidden = !p.video; img.hidden = !!p.video;
     if (p.video) { vid.poster = p.src; vid.src = p.video; vid.setAttribute('aria-label', p.cap); vid.play().catch(() => {}); }
-    img.src = p.src; img.alt = p.cap; cap.textContent = p.cap; pos.textContent = `${k + 1} / ${list.length}`; link.href = p.credit || '#'; link.parentElement!.hidden = !p.credit;
+    img.src = p.src; img.alt = p.cap; cap.textContent = p.cap; pos.textContent = `${k + 1} / ${list.length}`; link.href = p.credit || '#'; link.textContent = p.by; link.parentElement!.hidden = !p.credit;
     // warm the neighbours
     [k - 1, k + 1].forEach(i => { const q = list[(i + list.length) % list.length]; if (q) new Image().src = q.src; });
   };
@@ -26,7 +26,7 @@ export function initLightbox() {
     list = [];
     document.querySelectorAll<HTMLElement>(`[data-lb="${el.dataset.lb}"]`).forEach(b => {
       if (seen.has(b.dataset.src!)) return; seen.add(b.dataset.src!);
-      list.push({ src: b.dataset.src!, cap: b.dataset.cap || '', credit: b.dataset.credit || '', video: b.dataset.video });
+      list.push({ src: b.dataset.src!, cap: b.dataset.cap || '', credit: b.dataset.credit || '', by: b.dataset.by || '', video: b.dataset.video });
     });
     k = Math.max(0, list.findIndex(p => p.src === el.dataset.src));
     show(); dlg.showModal();

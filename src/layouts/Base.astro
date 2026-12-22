@@ -30,8 +30,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:url" content={canonical} />
   {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://commons.wikimedia.org" />
-  <link rel="preconnect" href="https://upload.wikimedia.org" />
 </head>
 <body style={`--c:${color}`}>
   <header class="bar">
@@ -48,7 +46,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   <footer class="site">
     <div class="wrap">
-      <p>{trips.length} trips from Torbay. Photos are our own or from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: tap any photo credit for the author and licence. Maps © Esri, OpenStreetMap contributors and OpenTopoMap; driving routes from OSRM. Drive times are free-flow estimates.</p>
+      <p>{trips.length} trips from Torbay. Photos are our own or from Wikimedia Commons: see the <a href="/credits/">photo credits</a>. Maps © Esri, OpenStreetMap contributors and OpenTopoMap; driving routes from OSRM. Drive times are free-flow estimates.</p>
       <p>Track status changes after storms and fires. Check the linked council or DOC page before you go.</p>
     </div>
   </footer>

@@ -40,6 +40,17 @@ Put JPEGs in `src/photos/<trip>/`, for example `src/photos/birkenhead/03 Fitzpat
 - Videos: add `<number> <caption>.mp4` and a still named `<number> <caption>.poster.jpg`. Keep each under 25 MB (Cloudflare's limit); 540p at about 1 Mbps works well. A number like `15b` slots one in after `15`.
 - HEIC files stop the build. Save them as JPEG first.
 
+## Public photos
+
+Photos from Wikimedia Commons are copied into `public/commons/`, because Wikimedia limits how often other sites can load its images. After adding a Commons file name to a trip, run:
+
+```bash
+npm run photos      # fetches what's missing, removes what's unused
+git add public/commons src/data/commons.json && git commit -m "Update public photos" && git push
+```
+
+Until you do, that photo loads straight from Wikimedia. The author and licence are saved too, shown with each photo and listed at `/credits/`.
+
 ## Optional: real road routes at build time
 
 By default each visitor's phone asks the free OSRM server for the road route and caches it. To bake the routes into the site instead (faster, and works offline from the first visit):
@@ -60,6 +71,8 @@ src/
   data/site.json           home location and regions
   pages/index.astro        home: hero, overview map, trip list with filters
   pages/trips/[id].astro   one page per trip
+  data/commons.json        credits for the public photos (written by npm run photos)
+  pages/credits.astro      photo credits
   scripts/maps.ts          Leaflet maps (load only when scrolled into view)
   scripts/search.ts        Pagefind search dialog ( / opens it )
   scripts/lightbox.ts      photo viewer with swipe
@@ -78,4 +91,4 @@ The site is deployed as the Worker `get-out-of-torbay-astro` (see `wrangler.json
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 
-Photos are © their authors on Wikimedia Commons (credits link from every photo). Map tiles © Esri, OpenStreetMap contributors and OpenTopoMap. Routes from OSRM.
+Photos are © their authors on Wikimedia Commons (listed at `/credits/`; copies are resized). Map tiles © Esri, OpenStreetMap contributors and OpenTopoMap. Routes from OSRM.

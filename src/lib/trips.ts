@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import site from '../data/site.json';
+import commonsData from '../data/commons.json';
 import { isOwn, ownPhotos, ownPhoto, ownSizes, ownCaption } from './own-photos';
 
 export const HOME = site.HOME as { name: string; ll: [number, number] };
@@ -37,20 +38,31 @@ export async function getTrips(): Promise<Trip[]> {
 }
 
 /* ---------- photos: your own (trip/file.jpg), a Commons file name, or a full https URL ---------- */
+type Commons = { slug: string; widths: number[]; author: string; licence: string; licenceUrl?: string };
+export const COMMONS = commonsData as Record<string, Commons>;   // our own copies, made by `npm run photos`
+const copy = (c: Commons, w: number) => `/commons/${c.slug}-${w}.webp`;
 const isUrl = (r: string) => /^https?:/i.test(r);
 export function photo(ref: string, w?: number) {
   if (isUrl(ref)) return ref;
   if (isOwn(ref)) return ownPhoto(ref, w);
+  const c = COMMONS[ref];
+  if (c) return copy(c, c.widths.find(x => x >= (w ?? Infinity) * 0.7) ?? c.widths[c.widths.length - 1]);
+  // no copy yet: load it from Wikimedia
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(ref) + (w ? '?width=' + w : '');
 }
 export const srcset = (ref: string, widths = [480, 800, 1280]) =>
-  isUrl(ref) ? undefined : isOwn(ref) ? ownSizes(ref).map(s => `${s.src} ${s.w}w`).join(', ') : widths.map(w => `${photo(ref, w)} ${w}w`).join(', ');
+  isUrl(ref) ? undefined : isOwn(ref) ? ownSizes(ref).map(s => `${s.src} ${s.w}w`).join(', ')
+    : COMMONS[ref] ? COMMONS[ref].widths.map(w => `${copy(COMMONS[ref], w)} ${w}w`).join(', ') : widths.map(w => `${photo(ref, w)} ${w}w`).join(', ');
 export function credit(ref: string) {
   if (isUrl(ref)) return { who: 'web', href: ref };
   if (isOwn(ref)) return { who: 'Own photo', href: '' };
-  return { who: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ref) };
+  const c = COMMONS[ref];
+  return { who: c ? `${c.author}, ${c.licence}` : 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ref) };
 }
+// where the Commons file name is misleading
+const TITLES: Record<string, string> = { 'Waitomo_Cave_Entrance_n.jpg': 'Ruakuri Cave entrance' };
 export function caption(f: string) {
+  if (TITLES[f]) return TITLES[f];
   if (isUrl(f)) return '';
   if (isOwn(f)) return ownCaption(f);
   let c = decodeURIComponent(f).replace(/\.[a-z]{3,4}$/i, '').replace(/_/g, ' ');
