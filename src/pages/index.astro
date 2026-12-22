@@ -9,6 +9,7 @@ const regionOrder = [...new Set(trips.map(t => t.region))];
 const stops = trips.reduce((a, t) => a + t.stops.length, 0);
 const falls = trips.reduce((a, t) => a + t.stops.filter(s => s.type === 'falls').length, 0);
 const heroRef = 'Waitakere_Ranges_from_Scenic_Drive.jpg';
+const latest = trips.filter(t => t.updated).sort((a, b) => +b.updated!.on - +a.updated!.on)[0];
 const ov = {
   home: HOME.ll,
   trips: trips.map(t => ({
@@ -21,6 +22,7 @@ const ov = {
   <section class="home-hero">
     <img src={photo(heroRef, 1920)} alt="" fetchpriority="high" />
     <div class="wrap">
+      {latest && <a class="latest" href={`/trips/${latest.id}/`}><span class="new">New</span> {latest.updated!.what} · {latest.updated!.on.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', timeZone: 'UTC' })} <span aria-hidden="true">→</span></a>}
       <div class="kicker">North Island · from Torbay</div>
       <h1>Get out of <span class="grad">Torbay.</span></h1>
       <p class="lede">Waterfalls, wild beaches, volcanoes and glowworms, grouped into trips you can actually do in a day or a weekend. Pick one. We'll drive.</p>

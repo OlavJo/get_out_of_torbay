@@ -3,6 +3,7 @@
   // "name" must match the Worker's name in the Cloudflare dashboard.
   "name": "get-out-of-torbay-astro",
   "compatibility_date": "2026-12-21",
+  "previews": {},                      // lets Cloudflare build a preview of each pull request
   "main": "worker/index.js",          // only for videos, see the note in that file
   "assets": {
     "directory": "./dist",

@@ -59,6 +59,9 @@ button{font:inherit; color:inherit}
 .home-hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.42; z-index:-2}
 .home-hero::after{content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(900px 500px at 0% 100%,rgba(20,184,166,.22),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(0,122,204,.22),transparent 60%),linear-gradient(180deg,rgba(11,16,22,.2) 0%,var(--bg) 96%)}
 .home-hero .wrap{padding-bottom:clamp(28px,6vh,64px); width:100%}
+.latest{display:inline-flex; align-items:center; gap:8px; max-width:100%; margin-bottom:18px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(11,16,22,.55); color:var(--text); font-size:13px; text-decoration:none}
+.latest:hover{border-color:var(--c)}
+.latest .new{color:var(--c); font-weight:600}
 .home-hero h1{font-size:clamp(2.6rem,9vw,5.4rem); margin:.15em 0 .2em}
 .lede{font-size:clamp(1.02rem,2.2vw,1.28rem); color:#cbd8e4; max-width:40em}
 .stats{display:flex; flex-wrap:wrap; gap:clamp(18px,4vw,44px); margin-top:22px}
@@ -181,10 +184,10 @@ section.block{padding:clamp(36px,7vw,72px) 0; border-top:1px solid var(--line)}
 .stop .acts a,.stop .acts button{font-size:12px; padding:4px 10px}
 
 /* look-out-for cards */
-.looks{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.looks{display:grid; align-items:start; gap:14px; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .look{background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--k); border-radius:var(--r); overflow:hidden; display:flex; flex-direction:column}
-.look .img{display:block; aspect-ratio:16/9; background:#111a24; border:0; padding:0; cursor:zoom-in; width:100%}
-.look .img img{width:100%; height:100%; object-fit:cover}
+.look .img{display:block; position:relative; flex:none; aspect-ratio:16/9; background:#111a24; border:0; padding:0; cursor:zoom-in; width:100%}
+.look .img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%}
 .look .b{padding:12px 14px 14px}
 .look .cat{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--k)}
 .look h3{margin:6px 0 4px}

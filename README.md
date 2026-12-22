@@ -25,6 +25,7 @@ The build checks every trip against `src/content.config.ts`. A missing field, a 
 - `hero`, `gallery`: Wikimedia Commons file names, full `https://` image URLs, or your own photos (below)
 - `legs`: `[seconds, metres]` for each driving leg: Torbay to stop 1, stop 1 to stop 2, and so on (side trips excluded)
 - `stops`: `name`, `ll: [lat, lng]`, `type`, plus optional `img`, `walk`, `note`, `approx`, `side`
+- `updated`: optional `on` (date) and `what` (a few words). The trip with the newest date gets the "New" link on the home page
 - `lookFor`: `k` (Culture / Geology / Nature / Story / Tip), `t`, `d`, optional `img` and `more`
 - `heads` (warnings), `tips`, `links` (`label`, `url`)
 

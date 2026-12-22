@@ -19,6 +19,9 @@ legs:
   - [313, 3004]
   - [301, 1797]
   - [521, 5035]
+updated:
+  on: 2026-12-22
+  what: Birkenhead walk
 best: Any time. Great for a short winter walk.
 stops:
   - name: Leroy's Bush
@@ -69,10 +72,10 @@ lookFor:
     d: Listen for tūī and kererū in the gullies.
     more: Gullies like Leroy's Bush are remnants or regrowth of the forest that once covered the North Shore. Volunteers and the local board have restored them over many years, and they now act as stepping stones for birds moving between larger reserves.
   - k: Tip
-    t: Coffee
-    img: Little_Shoal_Bay.jpg
-    d: Birkenhead's Highbury shops are a short walk from Leroy's Bush.
-    more: Highbury Shopping Centre has several cafés. Combine a short walk with an early coffee and you're home by mid-morning.
+    t: Coffee or a proper meal
+    img: Northcote_Tavern,_corner_view.jpg
+    d: The Northcote Tavern has coffee and snacks at Point Espresso, or a full meal in the bar and eatery. The Highbury shops, a short walk from Leroy's Bush, are the other good option.
+    more: The tavern makes a good last stop, a few minutes' walk down Queen Street from the Bridgeway. Highbury Shopping Centre in Birkenhead has several cafés, handy if you're starting early at Leroy's Bush.
 heads: []
 tips:
   - Easy to do after work in summer.
