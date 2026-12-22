@@ -44,6 +44,7 @@ async function staleWhileRevalidate(req) {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  if (u.pathname.endsWith('.mp4')) return; // videos stream straight from the network
   if (req.mode === 'navigate') return e.respondWith(networkFirst(req));
   if (u.origin === location.origin) return e.respondWith(staleWhileRevalidate(req));
   if (isTile(u)) return e.respondWith(cacheFirst(req, TILES));
