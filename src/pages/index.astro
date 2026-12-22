@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import TripCard from '../components/TripCard.astro';
 import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
 import { getTrips, REGIONS, HOME, KIND, fmtDur, photo, credit } from '../lib/trips';
 
 const trips = await getTrips();
 const regionOrder = [...new Set(trips.map(t => t.region))];
 const stops = trips.reduce((a, t) => a + t.stops.length, 0);
 const falls = trips.reduce((a, t) => a + t.stops.filter(s => s.type === 'falls').length, 0);
-const heroRef = 'Waitakere_Ranges_from_Scenic_Drive.jpg';
+const heroRef = site.HERO;
 const latest = trips.filter(t => t.updated).sort((a, b) => +b.updated!.on - +a.updated!.on)[0];
 const ov = {
   home: HOME.ll,
@@ -38,7 +39,7 @@ const ov = {
         <button class="btn" data-open-search><Icon name="search" /> Search</button>
       </div>
     </div>
-    <span class="credit-line"><a href={credit(heroRef).href} target="_blank" rel="noopener">Photo: Wikimedia Commons</a></span>
+    <span class="credit-line"><a href={credit(heroRef).href} target="_blank" rel="noopener">Photo: {credit(heroRef).who}</a></span>
   </section>
 
   <section class="block" id="map">

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getTrips, COMMONS, credit, caption } from '../lib/trips';
+import site from '../data/site.json';
+const refs = [...new Set([site.HERO, ...(await getTrips()).flatMap(t => t.pics)])].filter(r => !r.includes('/'))
+  .sort((a, b) => caption(a).localeCompare(caption(b), 'en'));
+---
+<Base title="Photo credits · Get out of Torbay" description="Authors and licences of the photos on this site.">
+  <main class="wrap credits">
+    <h1>Photo credits</h1>
+    <p>These photos come from Wikimedia Commons and have been resized. Each title links to the original. The rest are our own.</p>
+    <ul>
+      {refs.map(r => { const c = COMMONS[r]; return (
+        <li><a href={credit(r).href} target="_blank" rel="noopener">{caption(r) || r}</a>{c ? <>: {c.author}, {c.licenceUrl ? <a href={c.licenceUrl} target="_blank" rel="license noopener">{c.licence}</a> : c.licence}</> : <>: author and licence on Wikimedia Commons</>}</li>
+      ); })}
+    </ul>
+  </main>
+</Base>
