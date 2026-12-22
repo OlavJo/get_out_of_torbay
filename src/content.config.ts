@@ -35,6 +35,7 @@ const trips = defineCollection({
     gallery: z.array(z.string()).default([]),
     legs: z.array(z.tuple([z.number(), z.number()])).optional(), // [seconds, metres] per driving leg
     best: z.string().optional(),
+    updated: z.object({ on: z.coerce.date(), what: z.string() }).optional(), // the newest one is linked from the home page
     stops: z.array(stop).min(1),
     lookFor: z.array(z.object({
       k: z.enum(['Culture', 'Geology', 'Nature', 'Story', 'Tip']),
