@@ -2,7 +2,7 @@
 
 North Island day trips and weekends from Torbay, as a small static website: one page per trip, an overview map, search, and offline saving for places with no signal.
 
-Built with [Astro](https://astro.build), [Leaflet](https://leafletjs.com) and [Pagefind](https://pagefind.app). It's hosted on Cloudflare Workers as static files, with no server code.
+Built with [Astro](https://astro.build), [Leaflet](https://leafletjs.com) and [Pagefind](https://pagefind.app). It's hosted on Cloudflare Workers as static files, with no server code apart from a small helper (`worker/index.js`) that lets iPhones play the videos.
 
 Live at https://get-out-of-torbay-astro.olav-jordens.workers.dev/. The project began as a reveal.js slide deck, which is kept in `archive/reveal-slides/`.
 
@@ -36,6 +36,7 @@ Put JPEGs in `src/photos/<trip>/`, for example `src/photos/birkenhead/03 Fitzpat
 - The caption is the file name without the number.
 - To use one as a `hero`, a stop's `img` or a card's `img`, write its path from `src/photos`: `birkenhead/03 Fitzpatrick Bay.jpg`.
 - This repo is public, so remove location data **before** committing. The build strips it from the site's copies, not from the originals here.
+- Videos: add `<number> <caption>.mp4` and a still named `<number> <caption>.poster.jpg`. Keep each under 25 MB (Cloudflare's limit); 540p at about 1 Mbps works well. A number like `15b` slots one in after `15`.
 - HEIC files stop the build. Save them as JPEG first.
 
 ## Optional: real road routes at build time

@@ -64,7 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <button class="btn x" data-close aria-label="Close"><Icon name="x" /></button>
     <button class="btn nav prev" data-step="-1" aria-label="Previous photo"><Icon name="left" /></button>
     <button class="btn nav next" data-step="1" aria-label="Next photo"><Icon name="right" /></button>
-    <figure><img alt="" /><figcaption><span class="cap"></span> · <span class="pos"></span><span class="lic"> · <a target="_blank" rel="noopener">Author &amp; licence</a></span></figcaption></figure>
+    <figure><img alt="" /><video controls muted playsinline preload="metadata" hidden></video><figcaption><span class="cap"></span> · <span class="pos"></span><span class="lic"> · <a target="_blank" rel="noopener">Author &amp; licence</a></span></figcaption></figure>
   </dialog>
 
   <script>

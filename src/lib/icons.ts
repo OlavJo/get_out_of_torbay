@@ -14,6 +14,7 @@ export const P: Record<string, string> = {
   car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12h14"/>',
   down:'<path d="M6 9l6 6 6-6"/>',
   up:'<path d="M6 15l6-6 6 6"/>',
+  play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
   image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',

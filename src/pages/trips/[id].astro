@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { isVideo, videoSrc } from '../../lib/own-photos';
 import Icon from '../../components/Icon.astro';
 import {
   getTrips, REGIONS, HOME, KIND, TYPE, CATCOL, fmtDur, fmtKm, photo, srcset, credit, caption,
@@ -23,7 +24,9 @@ const stopsJson = t.stops.map(s => ({
 const names = [HOME.name, ...t.route.map(s => s.name)];
 const mapJson = JSON.stringify({ id: t.id, col: t.col, home: HOME.ll, stops: stopsJson, legs: t.legs, route: routes[t.id] ?? null, names });
 const lb = `g-${t.id}`;
-const pic = (ref: string) => ({ 'data-lb': lb, 'data-src': photo(ref, 1600), 'data-cap': caption(ref), 'data-credit': credit(ref).href });
+const pic = (ref: string) => ({ 'data-lb': lb, 'data-src': photo(ref, 1600), 'data-cap': caption(ref), 'data-credit': credit(ref).href, 'data-video': videoSrc(ref) });
+const nVideos = t.gallery.filter(isVideo).length;
+const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const offlineUrls = JSON.stringify([
   `/trips/${t.id}/`,
   photo(t.hero, 1280), photo(t.hero, 800), photo(t.hero, 480),
@@ -165,7 +168,7 @@ const first = t.route[0];
             {t.links.length > 0 && <ul class="plist">{t.links.map(l => <li><Icon name="link" /><a href={l.url} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>}
             <div class="offline" data-pagefind-ignore>
               <b><Icon name="offline" /> Save for offline</b>
-              <p>Reception is patchy at many of these spots. Save this trip on your phone before you leave: the page, its photos and any map areas you've already looked at will work without signal.</p>
+              <p>Reception is patchy at many of these spots. Save this trip on your phone before you leave: the page, its photos and any map areas you've already looked at will work without signal.{nVideos > 0 && ' Videos still need a connection.'}</p>
               <button class="btn primary" data-offline={offlineUrls}>Save this trip</button><span class="st" aria-live="polite"></span>
             </div>
           </div>
@@ -174,10 +177,10 @@ const first = t.route[0];
 
       {t.gallery.length > 0 && (
         <section class="tsec" id="gallery" data-pagefind-ignore>
-          <div class="kicker">{t.gallery.length} photos · tap to enlarge</div>
+          <div class="kicker">{count(t.gallery.length - nVideos, 'photo')}{nVideos > 0 && ` · ${count(nVideos, 'video')}`} · tap to {nVideos ? 'open' : 'enlarge'}</div>
           <h2><Icon name="image" /> Gallery</h2>
           <div class="gallery">
-            {t.gallery.map(g => <button {...pic(g)} aria-label={caption(g)}><img src={photo(g, 480)} alt={caption(g)} loading="lazy" decoding="async" /></button>)}
+            {t.gallery.map(g => <button {...pic(g)} class:list={{ vid: isVideo(g) }} aria-label={isVideo(g) ? `Video: ${caption(g)}` : caption(g)}><img src={photo(g, 480)} alt={caption(g)} loading="lazy" decoding="async" />{isVideo(g) && <span class="vtag"><Icon name="play" />Video</span>}</button>)}
           </div>
         </section>
       )}
