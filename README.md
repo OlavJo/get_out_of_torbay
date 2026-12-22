@@ -55,7 +55,6 @@ src/
   styles/global.css        all styling
 public/sw.js               service worker for offline use
 archive/reveal-slides/     the original slide deck, no longer updated
-index.html, .nojekyll      forward the old GitHub Pages address to the site
 ```
 
 ## Deploying on Cloudflare
