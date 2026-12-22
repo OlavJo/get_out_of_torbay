@@ -217,6 +217,9 @@ section.block{padding:clamp(36px,7vw,72px) 0; border-top:1px solid var(--line)}
 .gallery .vid::after{content:""; position:absolute; z-index:1; left:50%; top:50%; margin:-10px 0 0 -6px; border:10px solid transparent; border-left:17px solid #fff; border-right:0}
 .gallery .vtag{position:absolute; z-index:1; left:8px; bottom:8px; display:inline-flex; align-items:center; gap:4px; padding:3px 8px 3px 5px; border-radius:999px; background:rgba(5,8,12,.78); color:#fff; font-size:12px; font-weight:600}
 .gallery .vtag .ico{width:13px; height:13px}
+.stop .ph{position:relative}
+.stop .vtag{position:absolute; left:5px; bottom:5px; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:rgba(5,8,12,.78); color:#fff}
+.stop .vtag .ico{width:14px; height:14px}
 
 /* prev / next */
 .pn{display:grid; gap:10px; grid-template-columns:1fr 1fr; padding:28px 0 8px}

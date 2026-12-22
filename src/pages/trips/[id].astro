@@ -120,7 +120,7 @@ const first = t.route[0];
         <div class="stops" data-stops={t.id}>
           {t.stops.map((s, i) => (
             <article class={`stop ${s.side ? 'side' : ''}`} data-i={i} id={`stop-${i + 1}`}>
-              {s.img ? <button class="ph" {...pic(s.img)} aria-label={`Photo of ${s.name}`}><img src={photo(s.img, 240)} alt="" loading="lazy" decoding="async" /></button> : <div class="ph"></div>}
+              {s.img ? <button class="ph" {...pic(s.img)} aria-label={`${isVideo(s.img) ? 'Video' : 'Photo'} of ${s.name}`}><img src={photo(s.img, 240)} alt="" loading="lazy" decoding="async" />{isVideo(s.img) && <span class="vtag"><Icon name="play" /></span>}</button> : <div class="ph"></div>}
               <div>
                 <div class="t"><span class="no" data-pagefind-ignore>{i + 1}</span><span>{s.name}</span></div>
                 <div class="w">{TYPE[s.type]}{s.walk && ` · ${s.walk}`}</div>

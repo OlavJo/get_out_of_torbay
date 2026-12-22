@@ -18,7 +18,8 @@ legs:
   - [254, 1838]
   - [313, 3004]
   - [301, 1797]
-  - [521, 5035]
+  - [423, 3554]
+  - [701, 6353]
 updated:
   on: 2026-12-22
   what: Birkenhead walk
@@ -49,6 +50,12 @@ stops:
     type: walk
     walk: Bush tracks to the bay
     note: Pine and fern tracks lead down to Fitzpatrick Bay, a sandy cove with a grassy picnic spot. Swim at high tide, or explore the sandstone shore at low tide. No toilets.
+  - name: Island Bay
+    img: "birkenhead/26b Island Bay wharf and shoreline.mp4"
+    ll: [-36.8103, 174.6893]
+    type: beach
+    walk: Short stop
+    note: A quiet corner at the end of Island Bay Road. Follow the shoreline path around to the little wharf, a local spot for swimming and fishing. There's a playground, parking and toilets.
   - name: Northcote Point
     img: "birkenhead/30 The Bridgeway cinema.jpg"
     ll: [-36.8180, 174.7453]
