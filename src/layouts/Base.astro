@@ -28,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  {image && <meta property="og:image" content={image} />}
+  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://commons.wikimedia.org" />
   <link rel="preconnect" href="https://upload.wikimedia.org" />
@@ -48,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   <footer class="site">
     <div class="wrap">
-      <p>{trips.length} trips from Torbay. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: tap any photo credit for the author and licence. Maps © Esri, OpenStreetMap contributors and OpenTopoMap; driving routes from OSRM. Drive times are free-flow estimates.</p>
+      <p>{trips.length} trips from Torbay. Photos are our own or from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: tap any photo credit for the author and licence. Maps © Esri, OpenStreetMap contributors and OpenTopoMap; driving routes from OSRM. Drive times are free-flow estimates.</p>
       <p>Track status changes after storms and fires. Check the linked council or DOC page before you go.</p>
     </div>
   </footer>
@@ -64,7 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <button class="btn x" data-close aria-label="Close"><Icon name="x" /></button>
     <button class="btn nav prev" data-step="-1" aria-label="Previous photo"><Icon name="left" /></button>
     <button class="btn nav next" data-step="1" aria-label="Next photo"><Icon name="right" /></button>
-    <figure><img alt="" /><figcaption><span class="cap"></span> · <span class="pos"></span> · <a target="_blank" rel="noopener">Author &amp; licence</a></figcaption></figure>
+    <figure><img alt="" /><figcaption><span class="cap"></span> · <span class="pos"></span><span class="lic"> · <a target="_blank" rel="noopener">Author &amp; licence</a></span></figcaption></figure>
   </dialog>
 
   <script>

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import site from '../data/site.json';
+import { isOwn, ownPhotos, ownPhoto, ownSizes, ownCaption } from './own-photos';
 
 export const HOME = site.HOME as { name: string; ll: [number, number] };
 export const REGIONS = site.REGIONS as Record<string, { label: string; sub: string; color: string }>;
@@ -21,7 +22,7 @@ export async function getTrips(): Promise<Trip[]> {
   if (cache) return cache;
   const entries = (await getCollection('trips')).sort((a, b) => a.data.order - b.data.order);
   cache = entries.map((e, i) => {
-    const t = e.data;
+    const t = { ...e.data, gallery: [...new Set([...ownPhotos(e.id), ...e.data.gallery])] };
     const route = t.stops.filter(s => !s.side);
     const legs = t.legs ?? [];
     const pics = [...new Set([t.hero, ...t.gallery, ...t.stops.map(s => s.img), ...t.lookFor.map(l => l.img)].filter(Boolean) as string[])];
@@ -35,20 +36,23 @@ export async function getTrips(): Promise<Trip[]> {
   return cache;
 }
 
-/* ---------- photos: a Commons file name, or a full https URL ---------- */
+/* ---------- photos: your own (trip/file.jpg), a Commons file name, or a full https URL ---------- */
 const isUrl = (r: string) => /^https?:/i.test(r);
 export function photo(ref: string, w?: number) {
   if (isUrl(ref)) return ref;
+  if (isOwn(ref)) return ownPhoto(ref, w);
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(ref) + (w ? '?width=' + w : '');
 }
 export const srcset = (ref: string, widths = [480, 800, 1280]) =>
-  isUrl(ref) ? undefined : widths.map(w => `${photo(ref, w)} ${w}w`).join(', ');
+  isUrl(ref) ? undefined : isOwn(ref) ? ownSizes(ref).map(s => `${s.src} ${s.w}w`).join(', ') : widths.map(w => `${photo(ref, w)} ${w}w`).join(', ');
 export function credit(ref: string) {
   if (isUrl(ref)) return { who: 'web', href: ref };
+  if (isOwn(ref)) return { who: 'Own photo', href: '' };
   return { who: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ref) };
 }
 export function caption(f: string) {
   if (isUrl(f)) return '';
+  if (isOwn(f)) return ownCaption(f);
   let c = decodeURIComponent(f).replace(/\.[a-z]{3,4}$/i, '').replace(/_/g, ' ');
   c = c.replace(/\((cropped|unsplash|\d+)\)/gi, '').replace(/^Flickr - \w+ - /i, '').replace(/ - Flickr - \w+$/i, '').replace(/\s*-\s*panoramio/i, '').trim()
     .replace(/\b(19|20)\d\d-\d\d-\d\d\b.*$/, '').replace(/,?\s*(\d{1,2}\s+)?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(19|20)\d\d\b/i, '')
