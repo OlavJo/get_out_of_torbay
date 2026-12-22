@@ -14,6 +14,11 @@ const API = process.env.COMMONS_API || 'https://commons.wikimedia.org/w/api.php'
 const GAP = Number(process.env.COMMONS_GAP_MS ?? 1500);          // be polite: one download at a time
 const HEADERS = { 'User-Agent': 'get-out-of-torbay/1.0 (https://github.com/OlavJo/get_out_of_torbay)' };
 const OUT = 'public/commons', DATA = 'src/data/commons.json', TRIPS = 'src/content/trips';
+// authors named only in the photo page's free text, which the API doesn't report
+const AUTHORS = {
+  'Kai-Iwi.JPG': 'Steffen Hillebrand', 'Karekare.jpg': 'Gadfium',
+  'Maungatautari_Morning_Scene.JPG': 'Maungatautari Ecological Island Trust', 'Waitomo_Cave_Entrance_n.jpg': 'James Shook',
+};
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(url) {
@@ -28,7 +33,7 @@ async function get(url) {
 }
 const isCommons = r => r && !r.includes('/');
 const spaced = r => r.replace(/_/g, ' ').normalize('NFC');
-const text = html => (html || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+const text = html => (html || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').replace(/ (?=[.,)])/g, '').trim();
 const slug = r => r.replace(/\.\w+$/, '').normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 60) + '-' + crypto.createHash('sha1').update(r).digest('hex').slice(0, 6);
 
 // every Commons photo in use; big ones are shown full width
@@ -70,7 +75,7 @@ for (let i = 0; i < todo.length; i += 40) {
       const src = Buffer.from(await (await get(ii.thumburl || ii.url)).arrayBuffer());
       const w0 = (await sharp(src).rotate().toBuffer({ resolveWithObject: true })).info.width;
       const d = { slug: slug(r), widths: [...new Set((big.has(r) ? [480, 1280, 1920] : [480, 1280]).map(w => Math.min(w, w0)))], big: big.has(r) || undefined,
-        author: text(m.Attribution?.value) || text(m.Artist?.value) || 'Unknown author', licence, licenceUrl: m.LicenseUrl?.value || undefined };
+        author: text(m.Attribution?.value) || text(m.Artist?.value) || AUTHORS[r] || 'Unknown author', licence, licenceUrl: m.LicenseUrl?.value || undefined };
       for (const w of d.widths) await sharp(src).rotate().resize({ width: w }).webp({ quality: 74 }).toFile(file(d, w));
       data[r] = d; save();
       console.log(`  ok  ${r}`);
