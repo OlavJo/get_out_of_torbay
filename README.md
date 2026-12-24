@@ -4,7 +4,7 @@ North Island day trips and weekends from Torbay, as a small static website: one 
 
 Built with [Astro](https://astro.build), [Leaflet](https://leafletjs.com) and [Pagefind](https://pagefind.app). It's hosted on Cloudflare Workers as static files, with no server code apart from a small helper (`worker/index.js`) that lets iPhones play the videos.
 
-Live at https://get-out-of-torbay-astro.olav-jordens.workers.dev/. The project began as a reveal.js slide deck, which is kept in `archive/reveal-slides/`.
+Live at https://goot.jorde.nz/. The project began as a reveal.js slide deck, which is kept in `archive/reveal-slides/`.
 
 ## Day to day
 
