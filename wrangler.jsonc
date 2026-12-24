@@ -3,6 +3,9 @@
   // "name" must match the Worker's name in the Cloudflare dashboard.
   "name": "get-out-of-torbay-astro",
   "compatibility_date": "2026-12-21",
+  // The public address. Cloudflare creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "goot.jorde.nz", "custom_domain": true }],
+  "workers_dev": true,                 // keep the old address working too (setting "routes" turns it off otherwise)
   "previews": {},                      // lets Cloudflare build a preview of each pull request
   "main": "worker/index.js",          // only for videos, see the note in that file
   "assets": {
